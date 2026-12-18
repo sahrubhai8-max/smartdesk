@@ -1,0 +1,436 @@
+/* Dedicated login stylesheet. Loaded only on the /login route. */
+
+body.ms-login-page {
+    margin: 0 !important;
+    min-height: 100vh !important;
+    background: #080b12 !important;
+    overflow-x: hidden !important;
+}
+body.ms-login-page .studio-header,
+body.ms-login-page .studio-header-expert,
+body.ms-login-page .studio-footer,
+body.ms-login-page .studio-progress,
+body.ms-login-page .studio-atmosphere,
+body.ms-login-page .studio-skip-link {
+    display: none !important;
+}
+body.ms-login-page .studio-main {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.ms-login-page .glass-auth-page {
+    width: 100% !important;
+    margin: 0 !important;
+}
+/* Colorlib Login Page 03-inspired finish — scoped to the login page only. */
+    @property --ms-login-angle {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+    }
+
+    .glass-auth-page {
+        min-height: 100dvh !important;
+        padding: 0 !important;
+        align-items: center !important;
+        background-color: #080b12 !important;
+        background-image:
+            linear-gradient(rgba(147,160,190,.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(147,160,190,.055) 1px, transparent 1px),
+            radial-gradient(ellipse at 50% 0%, rgba(86,92,190,.19), transparent 58%),
+            linear-gradient(180deg,#080b12 0%,#0b101b 100%) !important;
+        background-size: 34px 34px,34px 34px,auto,auto !important;
+    }
+
+    .glass-bg, .glass-ribbon, .glass-fold-seal,
+    .glass-auth-transition-flash, .glass-corner {
+        display: none !important;
+    }
+
+    .glass-stage {
+        width: min(100%, 560px) !important;
+        min-height: 0 !important;
+        padding: clamp(42px,8vh,86px) 20px 34px !important;
+        justify-content: center !important;
+        gap: 0 !important;
+    }
+
+    .glass-poster-title {
+        margin: 0 0 30px !important;
+        color: #f5f7ff !important;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+        font-size: clamp(29px,5vw,39px) !important;
+        font-weight: 720 !important;
+        line-height: 1.08 !important;
+        letter-spacing: -.055em !important;
+        text-shadow: none !important;
+    }
+
+    .glass-poster-title span {
+        margin-top: 7px !important;
+        color: #a5b1ca !important;
+        font-size: .48em !important;
+        font-weight: 550 !important;
+        letter-spacing: .015em !important;
+    }
+
+    .glass-card-shell {
+        width: min(100%, 452px) !important;
+        padding: 1px !important;
+        border-radius: 20px !important;
+        background: conic-gradient(from var(--ms-login-angle),#7668ff,#46d9ef,#a48bff,#5a72ff,#7668ff) !important;
+        box-shadow: 0 28px 90px rgba(0,0,0,.48),0 0 42px rgba(93,111,255,.10) !important;
+        animation: msLoginBorder 9s linear infinite !important;
+    }
+
+    @keyframes msLoginBorder {
+        to { --ms-login-angle: 360deg; }
+    }
+
+    .glass-card-border {
+        position: relative !important;
+        inset: auto !important;
+        padding: 0 !important;
+        border-radius: 19px !important;
+        background: transparent !important;
+    }
+
+    .glass-card {
+        border: 1px solid rgba(255,255,255,.075) !important;
+        border-radius: 19px !important;
+        background: linear-gradient(155deg,rgba(20,25,39,.985),rgba(12,16,27,.99)) !important;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.045) !important;
+        backdrop-filter: blur(24px) !important;
+    }
+
+    .glass-card::before { display:none !important; }
+
+    .glass-inner {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 30px 32px 26px !important;
+    }
+
+    .glass-icon {
+        width: 43px !important;
+        height: 43px !important;
+        margin: 0 auto 15px !important;
+        color: #b6adff !important;
+        border: 1px solid rgba(151,139,255,.25) !important;
+        border-radius: 13px !important;
+        background: rgba(123,108,255,.10) !important;
+        box-shadow: 0 0 30px rgba(112,100,255,.12) !important;
+    }
+
+    .glass-heading {
+        color: #f4f6ff !important;
+        font-size: 25px !important;
+        font-weight: 720 !important;
+        letter-spacing: -.045em !important;
+    }
+
+    .glass-heading strong {
+        color: #a99cff !important;
+        font-weight: 750 !important;
+    }
+
+    .glass-description {
+        max-width: 330px !important;
+        margin: 9px auto 19px !important;
+        color: #9aa5bb !important;
+        font-size: 12px !important;
+        line-height: 1.6 !important;
+    }
+
+    .glass-auth-switch {
+        display: inline-flex !important;
+        align-self: center !important;
+        gap: 5px !important;
+        margin: 0 0 22px !important;
+        padding: 4px !important;
+        border: 1px solid rgba(255,255,255,.08) !important;
+        border-radius: 10px !important;
+        background: rgba(4,7,14,.5) !important;
+    }
+
+    .glass-auth-switch a {
+        padding: 8px 18px !important;
+        border-radius: 7px !important;
+        color: #9ba6bc !important;
+        font-size: 11px !important;
+        font-weight: 650 !important;
+        text-decoration: none !important;
+    }
+
+    .glass-auth-switch a.active {
+        color: #f5f4ff !important;
+        background: rgba(128,113,255,.18) !important;
+        box-shadow: inset 0 0 0 1px rgba(157,143,255,.18) !important;
+    }
+
+    .login-tabs { display:none !important; }
+
+    .glass-inner > .login-panel-section[data-auth-panel="oauth"] {
+        display: block !important;
+        order: 1 !important;
+        margin: 0 0 19px !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="oauth"][hidden] {
+        display:block !important;
+    }
+
+    .glass-inner > .login-panel-section[data-auth-panel="oauth"]::before {
+        content:"CONTINUE WITH" !important;
+        display:flex !important;
+        align-items:center !important;
+        gap:12px !important;
+        margin:0 0 12px !important;
+        color:#8995ad !important;
+        font-size:9px !important;
+        font-weight:750 !important;
+        letter-spacing:.14em !important;
+        background:linear-gradient(rgba(255,255,255,.10),rgba(255,255,255,.10)) center/100% 1px no-repeat !important;
+        text-align:center !important;
+    }
+
+    .login-oauth-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+        gap:8px !important;
+    }
+
+    .login-oauth {
+        min-height:46px !important;
+        padding:8px 11px !important;
+        gap:10px !important;
+        border:1px solid rgba(157,171,202,.16) !important;
+        border-radius:10px !important;
+        color:#e7ecf8 !important;
+        background:rgba(255,255,255,.035) !important;
+    }
+
+    .login-oauth:hover {
+        transform:translateY(-1px) !important;
+        border-color:rgba(135,125,255,.55) !important;
+        background:rgba(126,112,255,.09) !important;
+    }
+
+    .login-oauth-icon { width:25px !important;height:25px !important;flex-basis:25px !important; }
+    .login-oauth-icon svg { width:19px !important;height:19px !important; }
+    .login-oauth-copy strong { color:#e9edfa !important;font-size:11px !important;font-weight:650 !important; }
+    .login-oauth-copy span { color:#8995ac !important;font-size:9px !important; }
+
+    .glass-inner > .login-panel-section[data-auth-panel="password"] {
+        display:block !important;
+        order:2 !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="password"][hidden] {
+        display:block !important;
+    }
+
+    .glass-inner > .login-panel-section[data-auth-panel="password"]::before {
+        content:"OR SIGN IN WITH EMAIL" !important;
+        display:flex !important;
+        align-items:center !important;
+        margin:0 0 15px !important;
+        color:#8995ad !important;
+        font-size:9px !important;
+        font-weight:750 !important;
+        letter-spacing:.14em !important;
+    }
+
+    .glass-field { margin-bottom:14px !important; }
+    .glass-label-row { margin-bottom:7px !important; }
+    .glass-label-row label { color:#b3bdd0 !important;font-size:10px !important;font-weight:600 !important; }
+    .glass-input {
+        height:46px !important;
+        padding:0 13px !important;
+        border:1px solid rgba(157,171,202,.18) !important;
+        border-radius:9px !important;
+        color:#f3f5fc !important;
+        background:rgba(4,8,17,.62) !important;
+        font-size:12px !important;
+    }
+    .glass-input:focus {
+        border-color:rgba(133,121,255,.72) !important;
+        box-shadow:0 0 0 3px rgba(133,121,255,.12) !important;
+    }
+    .glass-input::placeholder { color:#69758c !important; }
+    .glass-password-toggle {
+        color:#b4bde0 !important;
+        border-color:rgba(255,255,255,.09) !important;
+        background:#151c2d !important;
+        font-size:9px !important;
+    }
+
+    .login-options { margin:2px 0 16px !important; }
+    .login-remember { color:#9ba6bb !important;font-size:10px !important; }
+    .login-recovery-links { gap:7px !important; }
+    .glass-small-link { color:#aaa0ff !important;font-size:10px !important; }
+
+    .glass-primary {
+        min-height:47px !important;
+        border:1px solid rgba(181,170,255,.38) !important;
+        border-radius:9px !important;
+        color:#fff !important;
+        background:linear-gradient(110deg,#7468ed,#536fe5 58%,#399fc9) !important;
+        box-shadow:0 9px 24px rgba(78,91,218,.22),inset 0 1px 0 rgba(255,255,255,.22) !important;
+        font-size:12px !important;
+        font-weight:700 !important;
+    }
+
+    .glass-inner > .login-panel-section[data-auth-panel="passwordless"] {
+        display:block !important;
+        order:3 !important;
+        margin-top:19px !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="passwordless"][hidden] {
+        display:block !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="passwordless"]::before {
+        content:"PASSWORD-FREE SIGN IN" !important;
+        display:block !important;
+        margin:0 0 10px !important;
+        color:#8995ad !important;
+        font-size:9px !important;
+        font-weight:750 !important;
+        letter-spacing:.14em !important;
+    }
+    .login-passwordless-card {
+        padding:12px !important;
+        border:1px solid rgba(157,171,202,.13) !important;
+        border-radius:10px !important;
+        background:rgba(255,255,255,.025) !important;
+    }
+    .login-passwordless-copy strong { color:#dce4f4 !important;font-size:10px !important; }
+    .login-passwordless-copy span { color:#8d99af !important;font-size:9px !important; }
+    .login-passwordless-icon {
+        color:#aaa0ff !important;
+        border-color:rgba(157,143,255,.25) !important;
+        background:rgba(126,112,255,.09) !important;
+    }
+    .login-passwordless-form .glass-input { height:40px !important; }
+    .glass-secondary {
+        color:#c2baff !important;
+        border-color:rgba(146,132,255,.28) !important;
+        background:rgba(126,112,255,.09) !important;
+        font-size:10px !important;
+    }
+
+    .glass-divider {
+        margin:18px 0 10px !important;
+        color:#7f8ba2 !important;
+        font-size:9px !important;
+    }
+    .glass-divider::before,.glass-divider::after {
+        background:rgba(157,171,202,.14) !important;
+    }
+    .login-register-row {
+        display:flex !important;
+        justify-content:space-between !important;
+        align-items:center !important;
+        gap:12px !important;
+        color:#9aa6bb !important;
+        font-size:10px !important;
+    }
+    .login-security-note {
+        margin-top:15px !important;
+        color:#758198 !important;
+        font-size:9px !important;
+        line-height:1.55 !important;
+    }
+    .glass-message { font-size:11px !important; }
+    .glass-footer { margin-top:18px !important;color:#78849a !important;font-size:10px !important; }
+
+    @media(max-width:540px) {
+        .glass-stage { padding:34px 14px 28px !important; }
+        .glass-poster-title { margin-bottom:23px !important;font-size:31px !important; }
+        .glass-inner { padding:24px 19px 21px !important; }
+        .login-oauth-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+        .login-oauth { min-height:44px !important;padding:7px 8px !important; }
+        .login-oauth-copy strong { font-size:10px !important; }
+        .login-register-row { align-items:flex-start !important; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        .glass-card-shell { animation:none !important; }
+    }
+
+
+/*
+ * Final login-only cascade guard.
+ * The site-wide emerald theme intentionally styles .glass-auth-page too;
+ * these higher-specificity selectors keep the Colorlib login palette isolated.
+ */
+body.ms-login-page .glass-auth-page {
+    color: #f4f6ff !important;
+    background-color: #080b12 !important;
+    background-image:
+        linear-gradient(rgba(147,160,190,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147,160,190,.055) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 0%, rgba(86,92,190,.19), transparent 58%),
+        linear-gradient(180deg,#080b12 0%,#0b101b 100%) !important;
+}
+body.ms-login-page .glass-auth-page .glass-card-shell {
+    color: #f4f6ff !important;
+    border: 0 !important;
+    background: conic-gradient(from var(--ms-login-angle),#7668ff,#46d9ef,#a48bff,#5a72ff,#7668ff) !important;
+    box-shadow: 0 28px 90px rgba(0,0,0,.48),0 0 42px rgba(93,111,255,.10) !important;
+}
+body.ms-login-page .glass-auth-page .glass-card {
+    color: #f4f6ff !important;
+    border: 1px solid rgba(255,255,255,.075) !important;
+    background: linear-gradient(155deg,rgba(20,25,39,.985),rgba(12,16,27,.99)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+body.ms-login-page .glass-auth-page .login-passwordless-card,
+body.ms-login-page .glass-auth-page .login-panel-section {
+    color: #e7ecf8 !important;
+    border-color: rgba(157,171,202,.16) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+body.ms-login-page .glass-auth-page .glass-input-wrap,
+body.ms-login-page .glass-auth-page .glass-input-wrap input,
+body.ms-login-page .glass-auth-page .glass-input-wrap select,
+body.ms-login-page .glass-auth-page input.glass-input,
+body.ms-login-page .glass-auth-page select.glass-input,
+body.ms-login-page .glass-auth-page textarea.glass-input {
+    color: #f3f5fc !important;
+    border-color: rgba(157,171,202,.18) !important;
+    background: rgba(4,8,17,.72) !important;
+}
+body.ms-login-page .glass-auth-page button.glass-primary,
+body.ms-login-page .glass-auth-page button[type="submit"].glass-primary,
+body.ms-login-page .glass-auth-page .glass-primary {
+    color: #fff !important;
+    border-color: rgba(181,170,255,.38) !important;
+    background: linear-gradient(110deg,#7468ed,#536fe5 58%,#399fc9) !important;
+}
+body.ms-login-page .glass-auth-page a {
+    color: #aaa0ff;
+}
+body.ms-login-page .glass-auth-page .glass-heading,
+body.ms-login-page .glass-auth-page .glass-heading strong,
+body.ms-login-page .glass-auth-page .glass-description,
+body.ms-login-page .glass-auth-page .glass-label-row label,
+body.ms-login-page .glass-auth-page .login-remember,
+body.ms-login-page .glass-auth-page .login-passwordless-copy strong,
+body.ms-login-page .glass-auth-page .login-passwordless-copy span {
+    color: inherit !important;
+}
+body.ms-login-page .glass-auth-page .glass-heading strong {
+    color: #a99cff !important;
+}
+@media (max-width: 720px) {
+    body.ms-login-page .glass-auth-page {
+        background:
+            linear-gradient(rgba(147,160,190,.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(147,160,190,.055) 1px, transparent 1px),
+            radial-gradient(ellipse at 50% 0%, rgba(86,92,190,.19), transparent 58%),
+            linear-gradient(180deg,#080b12 0%,#0b101b 100%) !important;
+        background-size: 34px 34px,34px 34px,auto,auto !important;
+    }
+}

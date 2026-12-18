@@ -1,0 +1,539 @@
+/* SmartDesk — complete emerald green theme. Semantic warning/error colours remain distinct. */
+:root {
+  --studio-gold:#27d68b !important;
+  --studio-gold-light:#78edb4 !important;
+  --studio-gold-deep:#0c9d68 !important;
+  --studio-gold-soft:rgba(39,214,139,.10) !important;
+  --studio-cyan:#8be8bc !important;
+  --studio-purple:#65dca2 !important;
+  --studio-success:#55e39b !important;
+  --studio-success-soft:rgba(85,227,155,.12) !important;
+  --studio-bg:#06130d !important;
+  --studio-bg-deep:#030d08 !important;
+  --studio-bg-soft:#091b12 !important;
+  --studio-surface:#0b2116 !important;
+  --studio-surface-2:#0e2a1c !important;
+  --studio-surface-3:#123523 !important;
+  --studio-surface-glass:rgba(7,29,18,.88) !important;
+  --studio-line:rgba(87,220,151,.13) !important;
+  --studio-line-strong:rgba(87,220,151,.24) !important;
+}
+html, body { background-color:#06130d !important; }
+body { color:#effff5; }
+::selection { color:#03140b !important; background:#78edb4 !important; }
+:focus-visible { outline-color:rgba(91,235,158,.9) !important; }
+.studio-atmosphere,
+.studio-atmosphere::before {
+  background:
+    radial-gradient(circle at 10% 12%,rgba(27,190,112,.14),transparent 29rem),
+    radial-gradient(circle at 88% 8%,rgba(83,220,150,.09),transparent 31rem),
+    radial-gradient(circle at 74% 82%,rgba(11,132,79,.12),transparent 32rem),
+    linear-gradient(180deg,#06130d 0%,#07180f 52%,#041009 100%) !important;
+}
+.studio-orb, .studio-orb.one, .studio-orb.two, .studio-orb.three {
+  background:rgba(26,190,112,.18) !important;
+}
+.studio-progress-bar {
+  background:linear-gradient(90deg,#087c4e,#27d68b,#a1f4c8) !important;
+  box-shadow:0 0 18px rgba(39,214,139,.38) !important;
+}
+.studio-header, .studio-header.is-scrolled {
+  border-color:rgba(61,211,137,.20) !important;
+  background:rgba(4,28,17,.94) !important;
+}
+.studio-brand-mark, .studio-header .studio-brand-mark {
+  color:#9af3c7 !important;
+  border-color:rgba(85,226,155,.42) !important;
+  background:linear-gradient(145deg,rgba(39,214,139,.25),rgba(8,104,64,.10)) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 34px rgba(0,0,0,.2) !important;
+}
+.studio-nav a:hover, .studio-nav a.active,
+.studio-mobile-drawer a:hover, .studio-mobile-drawer a.active {
+  color:#eafff2 !important;
+  border-color:rgba(75,224,147,.32) !important;
+  background:rgba(39,214,139,.12) !important;
+}
+button:not(.danger):not(.btn-danger):not([data-danger]),
+[role="button"]:not(.danger):not(.btn-danger):not([data-danger]),
+.btn-primary, .button-primary, .studio-button-primary,
+input[type="submit"], .expert-auth-link-primary {
+  --tw-ring-color:rgba(39,214,139,.35);
+}
+.btn-primary, .button-primary, .studio-button-primary,
+button.primary, a.primary, .action-primary {
+  color:#03150b !important;
+  border-color:#38df98 !important;
+  background:linear-gradient(135deg,#39df98,#0d9b64) !important;
+  box-shadow:0 8px 24px rgba(13,155,100,.22) !important;
+}
+button:not(.danger):not(.btn-danger):not([data-danger]):hover,
+.btn-primary:hover, .button-primary:hover, .studio-button-primary:hover {
+  border-color:rgba(115,240,178,.55);
+}
+a, .text-accent, .studio-accent { --tw-text-opacity:1; }
+a:hover { color:#9af3c7; }
+input:focus, select:focus, textarea:focus,
+.form-control:focus, .studio-input:focus {
+  border-color:rgba(61,220,145,.65) !important;
+  box-shadow:0 0 0 3px rgba(39,214,139,.12) !important;
+}
+.card, .studio-card, .panel, .surface, .glass-card {
+  border-color:rgba(76,207,139,.14);
+}
+.badge-primary, .pill-primary, .tab.active, [aria-current="page"] {
+  color:#caffdf !important;
+  border-color:rgba(68,221,143,.32) !important;
+  background:rgba(39,214,139,.12) !important;
+}
+hr { border-color:rgba(76,207,139,.16) !important; }
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;}}
+
+/* Full-site override: cover the separate admin system and legacy page components too. */
+:root {
+  --admin-bg:#06130d !important;
+  --admin-bg-soft:#081a11 !important;
+  --admin-panel:#0b2116 !important;
+  --admin-panel-2:#0e2a1c !important;
+  --admin-panel-3:#123523 !important;
+  --admin-panel-hover:#16442c !important;
+  --admin-gold:#27d68b !important;
+  --admin-gold-light:#78edb4 !important;
+  --admin-gold-deep:#0c9d68 !important;
+  --admin-gold-soft:rgba(39,214,139,.10) !important;
+  --admin-blue:#65dca2 !important;
+  --admin-green:#55e39b !important;
+  --studio-blue:#65dca2 !important;
+  --studio-indigo:#27d68b !important;
+  --primary:#27d68b !important;
+  --primary-color:#27d68b !important;
+  --accent:#27d68b !important;
+  --accent-color:#27d68b !important;
+}
+body,
+body.admin-mobile-open,
+.admin-app,
+.admin-main,
+.admin-content,
+.admin-page,
+.admin-sidebar,
+.admin-topbar,
+.admin-header,
+.admin-mobile-header,
+.admin-mobile-drawer,
+.admin-sidebar-footer,
+.admin-sidebar-nav,
+.admin-nav,
+.admin-card,
+.admin-panel,
+.admin-widget,
+.admin-table-wrap,
+.admin-modal,
+.admin-dropdown,
+.admin-search,
+.admin-stat-card {
+  color:var(--studio-text,#effff5);
+  border-color:rgba(87,220,151,.16) !important;
+}
+body.admin-mobile-open,
+.admin-app,
+.admin-main,
+.admin-content,
+.admin-page {
+  background-color:#06130d !important;
+  background-image:
+    radial-gradient(circle at 84% 6%,rgba(27,190,112,.10),transparent 26rem),
+    radial-gradient(circle at 16% 86%,rgba(83,220,150,.06),transparent 28rem),
+    linear-gradient(180deg,#06130d,#041009) !important;
+}
+.admin-sidebar,
+.admin-topbar,
+.admin-mobile-header,
+.admin-mobile-drawer,
+.admin-card,
+.admin-panel,
+.admin-widget,
+.admin-stat-card,
+.admin-table-wrap,
+.admin-modal,
+.admin-dropdown {
+  background-color:#0b2116 !important;
+  background-image:linear-gradient(145deg,rgba(16,54,34,.96),rgba(7,26,16,.98)) !important;
+}
+.admin-sidebar:hover,
+.admin-sidebar:focus-within,
+.admin-sidebar.is-pinned,
+.admin-nav a:hover,
+.admin-nav a.active,
+.admin-sidebar a:hover,
+.admin-sidebar a.active,
+.admin-mobile-drawer a:hover,
+.admin-mobile-drawer a.active {
+  border-color:rgba(75,224,147,.38) !important;
+  background-color:rgba(39,214,139,.13) !important;
+}
+.admin-progress-bar,
+.admin-button-primary,
+.admin-btn-primary,
+.admin-action-primary,
+.admin-brand-mark {
+  background:linear-gradient(110deg,#087c4e,#27d68b,#78edb4) !important;
+  border-color:#27d68b !important;
+  box-shadow:0 0 18px rgba(39,214,139,.22) !important;
+}
+.admin-brand-mark,
+.admin-sidebar a,
+.admin-nav a,
+.admin-icon,
+.admin-accent,
+.admin-link,
+.text-primary,
+.text-blue,
+.text-indigo,
+.text-purple,
+.text-violet {
+  color:#78edb4 !important;
+}
+.admin-sidebar a.active,
+.admin-nav a.active,
+.admin-tab.active,
+.admin-badge-primary,
+.admin-pill-primary {
+  color:#d9ffea !important;
+  background:rgba(39,214,139,.14) !important;
+  border-color:rgba(75,224,147,.36) !important;
+}
+.admin-sidebar *,
+.admin-main *,
+.studio-header *,
+.studio-mobile-drawer * {
+  --tw-ring-color:rgba(39,214,139,.35);
+}
+:where(.bg-purple-50,.bg-purple-100,.bg-purple-500,.bg-purple-600,.bg-violet-50,.bg-violet-100,.bg-violet-500,.bg-violet-600,.bg-indigo-50,.bg-indigo-100,.bg-indigo-500,.bg-indigo-600,.bg-blue-50,.bg-blue-100,.bg-blue-500,.bg-blue-600) {
+  background-color:rgba(39,214,139,.14) !important;
+}
+:where(.text-purple-400,.text-purple-500,.text-purple-600,.text-violet-400,.text-violet-500,.text-violet-600,.text-indigo-400,.text-indigo-500,.text-indigo-600,.text-blue-400,.text-blue-500,.text-blue-600) {
+  color:#78edb4 !important;
+}
+:where(.border-purple-400,.border-purple-500,.border-purple-600,.border-violet-400,.border-violet-500,.border-violet-600,.border-indigo-400,.border-indigo-500,.border-indigo-600,.border-blue-400,.border-blue-500,.border-blue-600) {
+  border-color:rgba(75,224,147,.38) !important;
+}
+
+/* SITE-WIDE PALETTE NORMALIZATION — every page using the shared stylesheet. */
+:root {
+  --admin-bg:#06130d !important; --admin-bg-soft:#081a11 !important;
+  --admin-panel:#0b2116 !important; --admin-panel-2:#0e2a1c !important;
+  --admin-panel-3:#123523 !important; --admin-panel-hover:#16442c !important;
+  --admin-gold:#27d68b !important; --admin-gold-light:#78edb4 !important;
+  --admin-gold-deep:#0c9d68 !important; --admin-gold-soft:rgba(39,214,139,.10) !important;
+  --admin-blue:#65dca2 !important; --admin-green:#55e39b !important;
+  --primary:#27d68b !important; --primary-color:#27d68b !important;
+  --accent:#27d68b !important; --accent-color:#27d68b !important;
+  --tw-ring-color:rgba(39,214,139,.35) !important;
+  color-scheme:dark;
+}
+html,body { background:#06130d !important; }
+body { color:#effff5; }
+main, .main, .page, .page-content, .app-content, .content-wrapper {
+  background-color:transparent;
+}
+.admin-app,.admin-main,.admin-content,.admin-page,.admin-layout,
+.admin-sidebar,.admin-topbar,.admin-header,.admin-mobile-header,
+.admin-mobile-drawer,.admin-card,.admin-panel,.admin-widget,
+.admin-stat-card,.admin-table-wrap,.admin-modal,.admin-dropdown {
+  border-color:rgba(87,220,151,.16) !important;
+}
+.admin-app,.admin-main,.admin-content,.admin-page,.admin-layout {
+  background-color:#06130d !important;
+  background-image:radial-gradient(circle at 84% 6%,rgba(27,190,112,.10),transparent 26rem),
+    radial-gradient(circle at 16% 86%,rgba(83,220,150,.06),transparent 28rem),
+    linear-gradient(180deg,#06130d,#041009) !important;
+}
+.admin-sidebar,.admin-topbar,.admin-header,.admin-mobile-header,.admin-mobile-drawer,
+.admin-card,.admin-panel,.admin-widget,.admin-stat-card,.admin-table-wrap,
+.admin-modal,.admin-dropdown,.studio-card,.glass-card,.panel,.surface {
+  background-color:#0b2116 !important;
+  border-color:rgba(87,220,151,.16) !important;
+}
+.admin-sidebar:hover,.admin-sidebar:focus-within,.admin-sidebar.is-pinned,
+.admin-sidebar a:hover,.admin-sidebar a.active,.admin-nav a:hover,.admin-nav a.active,
+.admin-mobile-drawer a:hover,.admin-mobile-drawer a.active,
+.studio-nav a:hover,.studio-nav a.active {
+  background-color:rgba(39,214,139,.13) !important;
+  border-color:rgba(75,224,147,.38) !important;
+}
+.admin-progress-bar,.admin-button-primary,.admin-btn-primary,.admin-action-primary {
+  background:linear-gradient(110deg,#087c4e,#27d68b,#78edb4) !important;
+  border-color:#27d68b !important;
+}
+.admin-brand-mark,.admin-icon,.admin-accent,.admin-link,
+.admin-sidebar a.active,.admin-nav a.active { color:#78edb4 !important; }
+.admin-tab.active,.admin-badge-primary,.admin-pill-primary {
+  color:#d9ffea !important;background:rgba(39,214,139,.14) !important;
+  border-color:rgba(75,224,147,.36) !important;
+}
+/* Replace common purple/blue utility accents without changing danger/warning states. */
+:where(.text-purple-300,.text-purple-400,.text-purple-500,.text-purple-600,
+.text-violet-300,.text-violet-400,.text-violet-500,.text-violet-600,
+.text-indigo-300,.text-indigo-400,.text-indigo-500,.text-indigo-600,
+.text-blue-300,.text-blue-400,.text-blue-500,.text-blue-600) { color:#78edb4 !important; }
+:where(.bg-purple-400,.bg-purple-500,.bg-purple-600,.bg-violet-400,.bg-violet-500,
+.bg-violet-600,.bg-indigo-400,.bg-indigo-500,.bg-indigo-600,.bg-blue-400,.bg-blue-500,.bg-blue-600) {
+  background-color:#168b5a !important;
+}
+:where(.border-purple-300,.border-purple-400,.border-purple-500,.border-purple-600,
+.border-violet-300,.border-violet-400,.border-violet-500,.border-violet-600,
+.border-indigo-300,.border-indigo-400,.border-indigo-500,.border-indigo-600,
+.border-blue-300,.border-blue-400,.border-blue-500,.border-blue-600) {
+  border-color:rgba(75,224,147,.42) !important;
+}
+:where(button,a,[role="button"],input[type="submit"],.btn,.button) {
+  --tw-ring-color:rgba(39,214,139,.35);
+}
+:where(button,a,[role="button"],input[type="submit"],.btn,.button):focus-visible {
+  outline-color:#78edb4 !important;
+}
+:where(input,select,textarea):focus {
+  border-color:rgba(61,220,145,.7) !important;
+  box-shadow:0 0 0 3px rgba(39,214,139,.12) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   FINAL EMERALD PASS — shared navigation, AI workspace, homepage and legacy UI
+   Loaded after page styles so older inline palettes cannot reintroduce purple/blue.
+   -------------------------------------------------------------------------- */
+:root {
+  --nav-accent:#27d68b !important; --nav-accent-2:#78edb4 !important;
+  --nav-green:#9af3c7 !important; --nav-bg:rgba(4,28,17,.96) !important;
+  --nav-bg-solid:rgba(4,28,17,.98) !important; --nav-panel:#0b2116 !important;
+  --nav-panel-2:#0e2a1c !important; --nav-line:rgba(87,220,151,.16) !important;
+  --ms-bg:#06130d !important; --ms-bg-2:#091b12 !important;
+  --ms-panel:#0b2116 !important; --ms-panel-2:#0e2a1c !important;
+  --ms-panel-3:#123523 !important; --ms-accent:#27d68b !important;
+  --ms-accent-2:#78edb4 !important; --ms-accent-3:#9af3c7 !important;
+  --mashal-bg:#06130d !important; --mashal-sidebar:#081a11 !important;
+  --mashal-sidebar-hover:#123523 !important; --mashal-panel:#0b2116 !important;
+  --mashal-panel-hover:#123523 !important; --mashal-border:rgba(87,220,151,.18) !important;
+  --mashal-text:#effff5 !important; --mashal-muted:#b4c9bc !important;
+  --mashal-subtle:#8fa99a !important; --mashal-user:#123523 !important;
+  --mashal-accent:#27d68b !important;
+  --ai-bg:#06130d !important; --ai-card:#0b2116 !important; --ai-card-2:#0e2a1c !important;
+  --ai-border:rgba(87,220,151,.18) !important; --ai-text:#effff5 !important;
+  --ai-muted:#b4c9bc !important;
+}
+.studio-header-expert {
+  --nav-accent:#27d68b !important; --nav-accent-blue:#78edb4 !important;
+  border-color:rgba(87,220,151,.22) !important;
+  background:radial-gradient(ellipse at 50% -90%,rgba(39,214,139,.13),transparent 58%),rgba(4,28,17,.96) !important;
+}
+.studio-header-expert::before { background:linear-gradient(90deg,transparent 3%,#27d68b 50%,#9af3c7 65%,transparent 97%) !important; }
+.studio-header-expert .expert-brand-mark,
+.studio-header-expert .expert-new-project {
+  color:#03150b !important; border-color:#38df98 !important;
+  background:linear-gradient(145deg,#39df98,#0d9b64) !important;
+  box-shadow:0 8px 24px rgba(13,155,100,.22) !important;
+}
+.studio-header-expert .expert-nav-center,
+.studio-header-expert .expert-command-trigger,
+.studio-header-expert .expert-account-trigger {
+  border-color:rgba(87,220,151,.18) !important;
+  background:linear-gradient(180deg,rgba(18,53,35,.78),rgba(7,29,18,.72)) !important;
+}
+.studio-header-expert .expert-nav-link,
+.studio-header-expert .expert-nav-link-icon { color:#b4d8c3 !important; }
+.studio-header-expert .expert-nav-link:hover,
+.studio-header-expert .expert-nav-link.active,
+.studio-header-expert .expert-command-trigger:hover,
+.studio-header-expert .expert-account-trigger:hover {
+  color:#effff5 !important; border-color:rgba(75,224,147,.42) !important;
+  background:rgba(39,214,139,.14) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.04) !important;
+}
+.studio-header-expert .expert-nav-link.active::after { background:linear-gradient(90deg,transparent,#27d68b,#9af3c7,transparent) !important; box-shadow:0 0 12px rgba(39,214,139,.45) !important; }
+.expert-mobile-drawer { border-color:rgba(87,220,151,.2) !important; background:radial-gradient(ellipse at 100% 0%,rgba(19,157,99,.2),transparent 42%),linear-gradient(180deg,#09271b,#06150f 72%) !important; }
+.expert-mobile-link.active,.expert-mobile-link:hover { border-color:rgba(75,224,147,.4) !important; background:rgba(39,214,139,.14) !important; box-shadow:inset 3px 0 #27d68b !important; }
+.expert-mobile-link-icon { border-color:rgba(87,220,151,.2) !important; background:rgba(39,214,139,.12) !important; }
+/* Mashal Studio homepage: deliberate warm walnut + parchment palette.
+   The emerald theme remains active on the rest of the application. */
+#msHome, .ms-home {
+  color:#302219 !important;
+  background:radial-gradient(ellipse at 82% 4%,rgba(198,166,128,.22),transparent 34rem),linear-gradient(180deg,#b6a794 0%,#a99a88 52%,#988774 100%) !important;
+}
+#msHome, #msHome *, .ms-home, .ms-home * {
+  --ms-accent:#806044 !important; --ms-accent-2:#b08b65 !important; --ms-warm:#d8c0a2 !important;
+}
+#msHome :is(.ms-studio-card,.ms-studio-window,.ms-library-window,.ms-bento-card,.ms-editor-shell,.ms-window-body,.ms-editor-sidebar,.ms-editor-inspector,.ms-library-head),
+.ms-home :is(.ms-studio-card,.ms-studio-window,.ms-library-window,.ms-bento-card,.ms-editor-shell) {
+  color:#f1e7d9 !important; background:#261b14 !important; border:1px solid #806044 !important;
+  border-radius:3px !important; box-shadow:0 18px 48px rgba(48,31,18,.22) !important;
+}
+#msHome :is(.ms-windowbar,.ms-section--soft,.ms-signal) {
+  color:#f3e8d9 !important; background:linear-gradient(110deg,#493425,#302219) !important; border-color:#806044 !important;
+}
+#msHome :is(h1,h2,h3,.ms-signal-item strong,.ms-preview-file,.ms-inspector-title,.ms-faq-question) { color:#302219 !important; }
+#msHome :is(.ms-proof-item,.ms-upload-foot,.ms-signal-item p,.ms-window-title,.ms-window-secure,.ms-copy,.ms-field,.ms-faq-answer,.ms-flow-copy p,.ms-editor-label,.ms-field label,.ms-editor-tool) { color:#bba58c !important; }
+#msHome .ms-studio-card :is(.ms-window-title,.ms-window-secure,.ms-upload-foot) { color:#e7d5c0 !important; }
+#msHome :is(.ms-button--primary,.ms-upload-choose,.ms-preview-submit,.ms-create-version) {
+  color:#fff8ef !important; background:linear-gradient(135deg,#8b6848,#60432e) !important; border:1px solid #b08b65 !important;
+  box-shadow:5px 5px 0 #493425 !important; border-radius:2px !important;
+}
+#msHome :is(.ms-button--primary,.ms-upload-choose,.ms-preview-submit,.ms-create-version):is(:hover,:active,:focus) {
+  color:#fff8ef !important; background:linear-gradient(135deg,#a17b55,#745238) !important; border-color:#c3a17b !important;
+}
+#msHome :is(.ms-button--ghost,.ms-editor-tool.active,.ms-fake-input,.ms-preview-change,.ms-upload-icon,.ms-format,.ms-signal-icon,.ms-flow-number) {
+  color:#ead9c4 !important; background:#493626 !important; border:1px solid #806044 !important;
+}
+#msHome .ms-dropzone { background:radial-gradient(ellipse at 50% 40%,rgba(177,138,96,.18),transparent 62%),#211710 !important; color:#f2e9dc !important; border:1px dashed #b99a78 !important; }
+#msHome .ms-upload-empty h2 { color:#f2e9dc !important; -webkit-text-fill-color:#f2e9dc !important; }
+#msHome .ms-upload-empty p { color:#c5b29d !important; }
+#msHome .ms-final-panel { background:linear-gradient(135deg,#493425,#261b14) !important; color:#fff8ef !important; border-color:#9a7652 !important; }
+#msHome .ms-final-panel :is(h2,p) { color:#fff8ef !important; }
+#msHome :focus-visible { outline-color:#b08b65 !important; }
+.mashal-chat-app, .mashal-chat-app .mashal-ai-messages { color:#effff5 !important; background:#06130d !important; }
+.mashal-chat-app .chat-sidebar { background:#081a11 !important; border-color:rgba(87,220,151,.18) !important; }
+.mashal-chat-app :is(.chat-new-button,.chat-sidebar-button,.chat-topbar-button,.chat-row,.workspace-file-row,.ai-suggestion,.ai-message-bubble,.mashal-ai-composer,.ai-input,.workspace-select,.workspace-action,.ai-attach-menu) {
+  color:#effff5 !important; border-color:rgba(87,220,151,.18) !important;
+}
+.mashal-chat-app :is(.chat-row:hover,.chat-row.active,.chat-sidebar-button:hover,.chat-topbar-button:hover,.ai-suggestion:hover,.workspace-action:hover,.ai-attach-menu) { background:rgba(39,214,139,.12) !important; }
+.mashal-chat-app :is(.chat-search,.ai-input,.workspace-select,.mashal-ai-composer) { color:#effff5 !important; background:#0b2116 !important; border-color:rgba(87,220,151,.22) !important; }
+.mashal-chat-app :is(.chat-new-button .brand-dot,.workspace-action.primary,.ai-send,.ai-send:not(.is-stopping)) { color:#03150b !important; background:linear-gradient(135deg,#39df98,#0d9b64) !important; border-color:#38df98 !important; }
+.mashal-chat-app :is(.chat-sidebar-label,.chat-list-empty,.workspace-panel-title,.workspace-status,.ai-message-meta,.composer-note,.ai-suggestion span) { color:#a9c5b4 !important; }
+.mashal-chat-app :is(.ai-message.assistant .ai-message-bubble,.ai-message.assistant .ai-message-content) { color:#effff5 !important; }
+.studio-page { color:#effff5 !important; background:#06130d !important; }
+.studio-page :is(.studio-stat,.template-card,.panel,.studio-search input,.studio-search button) { color:#effff5 !important; background:#0b2116 !important; border-color:rgba(87,220,151,.2) !important; }
+.studio-page :is(.studio-primary,.studio-search button) { color:#03150b !important; background:linear-gradient(135deg,#39df98,#0d9b64) !important; border-color:#38df98 !important; }
+.studio-page .template-category { color:#78edb4 !important; }
+.studio-page .template-card:hover { background:rgba(39,214,139,.12) !important; border-color:rgba(75,224,147,.4) !important; }
+
+
+/* ==========================================================
+   Mashal Studio — original emerald design system
+   Restores one consistent visual language across all modules.
+   UI-only overrides: routes, forms, uploads and JS are untouched.
+   ========================================================== */
+:root {
+  --ms-green:#27d68b;
+  --ms-green-bright:#78edb4;
+  --ms-green-soft:#9af3c7;
+  --ms-ink:#06130d;
+  --ms-surface:#0b2116;
+  --ms-surface-raised:#0e2a1c;
+  --ms-line:rgba(87,220,151,.20);
+  --ms-muted:#a9c5b4;
+}
+:is(.image-editor-page,.library-page,.photext-page,.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page,.glass-auth-page) {
+  color:#effff5 !important;
+  background:
+    radial-gradient(ellipse at 82% 0%,rgba(39,214,139,.12),transparent 34rem),
+    radial-gradient(ellipse at 12% 18%,rgba(11,132,79,.10),transparent 30rem),
+    linear-gradient(180deg,#06130d 0%,#07180f 52%,#041009 100%) !important;
+}
+:is(.image-editor-page,.library-page,.photext-page,.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page,.glass-auth-page) :is(h1,h2,h3,h4,strong,label,.eyebrow,.section-label) {
+  color:#effff5;
+}
+:is(.image-editor-page,.library-page,.photext-page,.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page,.glass-auth-page) :is(p,.muted,.subtitle,.description,.hint,.helper-text,.meta,.eyebrow) {
+  color:#a9c5b4;
+}
+:is(.image-editor-page,.library-page,.photext-page,.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page,.glass-auth-page) :is(input,select,textarea) {
+  color:#effff5 !important;
+  background:#071a11 !important;
+  border-color:rgba(87,220,151,.22) !important;
+  color-scheme:dark;
+}
+:is(.image-editor-page,.library-page,.photext-page,.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page,.glass-auth-page) :is(input,select,textarea)::placeholder {
+  color:#789786 !important;
+}
+:is(.image-editor-page,.library-page,.photext-page,.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page,.glass-auth-page) :is(button,.button,.btn,[role="button"],.editor-link,.photext-btn,.ttc-button,.ytv-button,.yts-button,.ttd-btn,.vr-btn) {
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+:is(.image-editor-page,.library-page,.photext-page,.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page,.glass-auth-page) :is(button,.button,.btn,.editor-link,.photext-btn,.ttc-button,.ytv-button,.yts-button,.ttd-btn,.vr-btn):focus-visible {
+  outline:2px solid #78edb4 !important;
+  outline-offset:3px;
+}
+/* Image editor and private image library */
+.image-editor-page :is(.editor-topbar,.editor-sidebar,.editor-canvas-toolbar,.editor-properties,.property-card,.editor-operation-panel,.editor-stage,.editor-action-stack,.version-item,.editor-alert,.editor-tool,.editor-choice,.editor-source-note) ,
+.library-page :is(.library-head,.image-card,.library-summary-item,.pagination-wrap) {
+  color:#effff5 !important;
+  background-color:#0b2116 !important;
+  border-color:rgba(87,220,151,.20) !important;
+}
+.image-editor-page :is(.editor-brand-mark,.editor-tool.active,.editor-choice.active,.editor-submit,.editor-link.primary,.editor-action-button.primary,.editor-top-actions .primary) {
+  color:#03150b !important;
+  border-color:#38df98 !important;
+  background:linear-gradient(145deg,#39df98,#0d9b64) !important;
+  box-shadow:0 8px 24px rgba(13,155,100,.18) !important;
+}
+.image-editor-page :is(.editor-tool,.editor-choice,.editor-link:not(.primary),.editor-action-button,.editor-canvas-toolbar button) {
+  color:#b4d8c3 !important;
+  border-color:rgba(87,220,151,.20) !important;
+  background:rgba(12,43,27,.72) !important;
+}
+.image-editor-page :is(.editor-tool:hover,.editor-choice:hover,.editor-link:not(.primary):hover,.editor-action-button:hover) {
+  color:#effff5 !important;
+  border-color:rgba(75,224,147,.42) !important;
+  background:rgba(39,214,139,.13) !important;
+}
+.library-page :is(.image-card-heading a,.image-card-actions a,.image-card-actions button,.library-action,.pagination-wrap a) {
+  color:#9af3c7 !important;
+  border-color:rgba(87,220,151,.24) !important;
+}
+.library-page :is(.image-card:hover,.library-summary-item:hover) {
+  border-color:rgba(75,224,147,.42) !important;
+  box-shadow:0 16px 38px rgba(0,0,0,.24),0 0 0 1px rgba(39,214,139,.06) !important;
+}
+/* PhoText host shell — the embedded third-party editor keeps its own UI */
+.photext-page :is(.photext-upload-card,.photext-dropzone,.photext-toolbar,.photext-frame-wrap,.photext-status) {
+  color:#effff5 !important;
+  background-color:#0b2116 !important;
+  border-color:rgba(87,220,151,.22) !important;
+}
+.photext-page :is(.photext-upload-icon,.photext-upload-button,.photext-btn,.photext-toolbar button) {
+  color:#03150b !important;
+  border-color:#38df98 !important;
+  background:linear-gradient(145deg,#39df98,#0d9b64) !important;
+}
+.photext-page :is(.photext-upload-status,.photext-upload-formats,.photext-status) { color:#a9c5b4 !important; }
+/* Live hub and social/video analytics */
+:is(.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page) :is(.livehub-tool,.livehub-tool-top,.ttc-card,.ttc-stat,.ytv-panel,.ytv-card,.ytv-stat,.ytv-tool-panel,.yts-panel,.yts-card,.yts-stat,.yts-tool-panel,.yts-extra-card,.ttd-panel,.vr-panel,.vr-drop,.livehub-hero) {
+  color:#effff5 !important;
+  background-color:#0b2116 !important;
+  border-color:rgba(87,220,151,.20) !important;
+}
+:is(.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page) :is(.livehub-icon-wrap,.ttc-button,.ytv-button,.yts-button,.ttd-btn,.vr-btn,.yts-action-button,.livehub-tool a,.livehub-tool button) {
+  color:#03150b !important;
+  border-color:#38df98 !important;
+  background:linear-gradient(145deg,#39df98,#0d9b64) !important;
+}
+:is(.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page) :is(.ttc-stat-label,.ytv-stat-label,.yts-stat-label,.livehub-tool p,.vr-status,.ttd-status) { color:#a9c5b4 !important; }
+:is(.ttc-page,.ytv-page,.yts-page) :is(.ttc-input-shell,.ytv-input-shell,.yts-input-shell) {
+  background:#071a11 !important;
+  border-color:rgba(87,220,151,.24) !important;
+}
+:is(.ttc-page,.ytv-page,.yts-page) :is(.ttc-stat--views,.ytv-stat,.yts-stat) { box-shadow:inset 0 1px rgba(255,255,255,.025) !important; }
+/* Authentication surfaces */
+.glass-auth-page :is(.glass-card-shell,.login-glass-card,.register-glass-card,.glass-card,.login-passwordless-card,.register-passwordless-card,.login-panel-section,.register-panel-section,.glass-code-panel) {
+  color:#effff5 !important;
+  background:linear-gradient(155deg,rgba(13,43,28,.97),rgba(6,23,14,.98)) !important;
+  border-color:rgba(87,220,151,.22) !important;
+  box-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.035) !important;
+}
+.glass-auth-page :is(.glass-input-wrap,.glass-input-wrap input,.glass-input-wrap select) {
+  color:#effff5 !important;
+  background:#071a11 !important;
+  border-color:rgba(87,220,151,.22) !important;
+}
+.glass-auth-page :is(button[type="submit"],.primary,.btn-primary,.login-submit,.register-submit) {
+  color:#03150b !important;
+  border-color:#38df98 !important;
+  background:linear-gradient(145deg,#39df98,#0d9b64) !important;
+}
+.glass-auth-page a { color:#9af3c7; }
+:is(.image-editor-page,.library-page,.photext-page,.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page,.glass-auth-page) :focus-visible {
+  outline-color:#78edb4 !important;
+}
+@media (max-width:720px) {
+  :is(.image-editor-page,.library-page,.photext-page,.livehub-page,.ttc-page,.ytv-page,.yts-page,.ttd-page,.vr-page,.glass-auth-page) {
+    background:
+      radial-gradient(ellipse at 85% 0%,rgba(39,214,139,.10),transparent 22rem),
+      linear-gradient(180deg,#06130d,#041009) !important;
+  }
+}

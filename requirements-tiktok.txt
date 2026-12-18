@@ -1,0 +1,12 @@
+curl_cffi>=0.16.1,<0.17
+playwright>=1.55,<2
+yt-dlp>=2026.6.0,<2027
+
+# CPU-only open-source audio separation (no paid inference API)
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+torch==2.11.0+cpu
+torchaudio==2.11.0+cpu
+demucs==4.0.1
+# yt-dlp PO-token provider; version must match the bgutil script built in railpack.json
+bgutil-ytdlp-pot-provider==2.0.2

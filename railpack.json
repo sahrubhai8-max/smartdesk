@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "packages": {
+    "python": "3.12",
+    "node": "24"
+  },
+  "steps": {
+    "build": {
+      "commands": [
+        "git clone --depth 1 --branch 2.0.2 https://github.com/Brainicism/bgutil-ytdlp-pot-provider.git /app/bgutil-ytdlp-pot-provider",
+        "python3 /app/scripts/patch_bgutil_provider.py && cd /app/bgutil-ytdlp-pot-provider/server && npm ci --no-audit --no-fund && npx tsc && cd /app && python3 -m pip install --disable-pip-version-check --no-cache-dir --target /app/.tiktok-python -r requirements-tiktok.txt",
+        "python3 /app/scripts/validate_youtube_downloader_build.py"
+      ]
+    }
+  },
+  "deploy": {
+    "aptPackages": [
+      "...",
+      "ffmpeg",
+      "chromium"
+    ],
+    "variables": {
+      "PYTHONPATH": "/app/.tiktok-python",
+      "CHROMIUM_PATH": "/usr/bin/chromium"
+    }
+  }
+}

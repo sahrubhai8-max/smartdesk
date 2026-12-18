@@ -1,0 +1,731 @@
+/*
+ * SmartDesk / Mashal Studio – mobile layout improvements
+ * Loaded AFTER per-page styles so narrow-screen fixes win without changing desktop UI.
+ * Mobile QA targets: 320, 360, 375, 390, 414, 430, 768 CSS px.
+ */
+
+@media (max-width: 767px) {
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    body,
+    .studio-main,
+    .admin-main,
+    .admin-content,
+    .app-shell {
+        min-width: 0;
+    }
+
+    :is(.studio-main, .admin-content) :is(img, video, iframe) {
+        max-width: 100%;
+    }
+
+    :is(.studio-main, .admin-content) :is(h1, h2, h3, h4, p, small, strong, label, td, th) {
+        overflow-wrap: anywhere;
+    }
+
+    :is(.studio-main, .admin-content) :is(form, fieldset) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    :is(.studio-main, .admin-content) :is(input, select, textarea) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* The header, Urdu switch and hamburger must fit together on narrow devices. */
+    .studio-header-expert .studio-shell,
+    .studio-footer .studio-shell {
+        width: calc(100% - 24px);
+        max-width: 100%;
+    }
+
+    .studio-header-expert .expert-nav {
+        min-height: 66px;
+        gap: 8px;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .studio-header-expert .expert-nav-left,
+    .studio-header-expert .expert-nav-right {
+        min-width: 0;
+        gap: 6px;
+    }
+
+    .studio-header-expert .expert-brand {
+        min-width: 0;
+    }
+
+    .studio-header-expert .expert-brand-copy {
+        min-width: 0;
+    }
+
+    .studio-header-expert .expert-brand-mark {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+    }
+
+    .studio-header-expert .expert-menu-toggle,
+    .studio-header-expert .expert-account-trigger {
+        flex-shrink: 0;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .studio-header-expert .expert-language-switcher {
+        gap: 2px;
+        flex-shrink: 0;
+    }
+
+    .studio-header-expert .expert-language-button {
+        min-width: 44px;
+        min-height: 44px;
+        height: auto;
+        padding: 0 7px;
+        touch-action: manipulation;
+    }
+
+    .expert-mobile-drawer {
+        max-height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+
+    .expert-mobile-language,
+    .expert-mobile-nav,
+    .expert-mobile-footer {
+        min-width: 0;
+    }
+
+    .expert-mobile-language .expert-language-button {
+        min-width: 58px;
+        min-height: 44px;
+    }
+
+    .expert-mobile-link,
+    .expert-mobile-auth,
+    .expert-mobile-logout {
+        min-height: 44px;
+    }
+
+    /* General content widths, especially with longer RTL translations. */
+    .studio-main :is(.ms-shell, .account-shell, .security-shell, .legal-shell, .image-editor-shell, .glass-stage, .glass-card-shell) {
+        max-width: 100%;
+    }
+
+    .studio-main :is(.account-layout, .ms-hero-grid, .ms-flow, .ms-workspace) > * {
+        min-width: 0;
+    }
+
+    .studio-main :is(.table-wrap, .ai-rich-table-wrap, .mail-table-wrap, .table-responsive) {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .studio-main :is(pre, .ai-code-block pre) {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* iOS Safari zooms focused inputs when their computed font-size is below 16px. */
+    @supports (-webkit-touch-callout: none) {
+        :is(.studio-main, .admin-content, .app-shell)
+        :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea) {
+            font-size: 16px;
+        }
+    }
+
+    /* The image-editor toolbars scroll independently, instead of pushing the page wide. */
+    .image-editor-page .editor-topbar,
+    .image-editor-page .editor-canvas-toolbar,
+    .image-editor-page .editor-canvas-area,
+    .image-editor-page .editor-workspace,
+    .image-editor-page .editor-stage,
+    .image-editor-page .editor-brand-copy {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .image-editor-page .editor-top-actions,
+    .image-editor-page .editor-tool-list {
+        max-width: 100%;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .image-editor-page .editor-brand-copy strong {
+        overflow-wrap: anywhere;
+    }
+
+    .image-editor-page .editor-link,
+    .image-editor-page .editor-tool,
+    .image-editor-page .editor-submit,
+    .image-editor-page .editor-secondary-action {
+        min-height: 44px;
+        touch-action: manipulation;
+    }
+
+    .image-editor-page .editor-field-grid > *,
+    .image-editor-page .editor-choice-grid > * {
+        min-width: 0;
+    }
+
+    /* Prevent long account IDs, email addresses and filenames from overflowing. */
+    .account-page :is(.account-card, .account-panel, .account-content, .project-card),
+    .security-page :is(.security-card, .security-shell) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .account-page :is(.account-hero-actions, .form-grid) > * {
+        min-width: 0;
+    }
+
+    .glass-auth-page .glass-card-shell,
+    .glass-auth-page .glass-card,
+    .glass-auth-page .glass-inner {
+        max-width: 100%;
+    }
+
+    .glass-auth-page :is(.glass-primary, .glass-secondary, .login-oauth, .register-oauth) {
+        min-height: 44px;
+    }
+
+    /* Admin panel: keep the existing drawer and tables scrollable, not clipped. */
+    .admin-app,
+    .admin-main,
+    .admin-content,
+    .admin-topbar {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .admin-topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .admin-topbar-copy,
+    .admin-topbar-actions {
+        min-width: 0;
+    }
+
+    .admin-content .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-content table {
+        min-width: max-content;
+    }
+
+    .admin-content :is(button, .admin-button, input[type="submit"]) {
+        touch-action: manipulation;
+    }
+
+    /* Standalone Mashal Mail screens. */
+    .app-shell {
+        max-width: 100%;
+    }
+
+    .app-shell :is(.topbar, .message-list, .message-card, .message-body) {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .app-shell .message-body {
+        overflow-wrap: anywhere;
+    }
+
+    .app-shell :is(pre, .message-body pre) {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .app-shell :is(button, a, input, select, textarea) {
+        touch-action: manipulation;
+    }
+}
+
+@media (max-width: 480px) {
+    .ms-home .ms-hero-title {
+        font-size: clamp(34px, 10vw, 48px);
+        line-height: 1.1;
+        letter-spacing: -.035em;
+        overflow-wrap: anywhere;
+    }
+
+    .ms-home .ms-dropzone {
+        min-height: 280px;
+        padding: 20px 12px;
+    }
+
+    .ms-home .ms-studio-card,
+    .ms-home .ms-studio-window,
+    .ms-home .ms-window-body {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .ms-home .ms-hero-actions,
+    .ms-home .ms-preview-actions {
+        min-width: 0;
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .ms-home .ms-preview-change,
+    .ms-home .ms-preview-submit {
+        min-height: 44px;
+    }
+
+    .glass-auth-page .glass-inner {
+        padding-inline: clamp(12px, 4vw, 22px);
+    }
+
+    .glass-auth-page :is(.login-oauth-grid, .register-oauth-grid) {
+        min-width: 0;
+    }
+
+    .studio-footer-main,
+    .studio-footer-bottom {
+        min-width: 0;
+    }
+
+    /* If the user's name and Urdu buttons compete for space, prefer the actions. */
+    .studio-header-expert .expert-brand-copy {
+        display: none;
+    }
+
+    .studio-header-expert .expert-nav-right {
+        gap: 4px;
+    }
+
+    .image-editor-page .editor-canvas-toolbar {
+        gap: 8px;
+    }
+
+    .image-editor-page .editor-stage {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .studio-header-expert .studio-shell {
+        width: calc(100% - 16px);
+    }
+
+    .studio-header-expert .expert-nav {
+        gap: 4px;
+    }
+
+    .studio-header-expert .expert-language-button {
+        min-width: 42px;
+        padding-inline: 5px;
+    }
+
+    .studio-header-expert .expert-brand-mark {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .ms-home .ms-hero-title {
+        font-size: 34px;
+    }
+}
+
+/* RTL text should wrap naturally, but keep technical values legible. */
+html[dir="rtl"] :is(input[type="email"], input[type="url"], input[type="tel"]) {
+    direction: ltr;
+    text-align: start;
+}
+
+
+/*
+ * Contact form on phones: keep the 419-recovery message and CSRF form
+ * usable without side-scrolling or iOS Safari field zoom.
+ * These rules apply only to the existing Blade frontend (not desktop).
+ */
+@media (max-width: 767px) {
+    .legal-page .legal-shell,
+    .legal-page .legal-card,
+    .legal-page .contact-form-card,
+    .legal-page .contact-field {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .legal-page .contact-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .legal-page .contact-input,
+    .legal-page .contact-textarea {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+        font-size: 16px;
+        scroll-margin-block: 80px;
+    }
+
+    .legal-page .contact-alert,
+    .legal-page .contact-note,
+    .legal-page .contact-box {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 480px) {
+    .legal-page {
+        padding: 42px 0 max(64px, env(safe-area-inset-bottom));
+    }
+
+    .legal-page .legal-shell {
+        width: calc(100% - 24px);
+    }
+
+    .legal-page .legal-title {
+        font-size: clamp(36px, 11vw, 52px);
+        line-height: 1.06;
+    }
+
+    .legal-page .contact-form-card {
+        padding: clamp(14px, 4vw, 20px);
+    }
+
+    .legal-page .contact-submit {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .legal-page .contact-button {
+        min-height: 44px;
+    }
+}
+
+
+/*
+ * Narrow-screen homepage repair (including RTL/Urdu + Safari page zoom).
+ * Grid children are explicitly constrained to the viewport so the uploader
+ * cannot create a wide RTL scroll area with empty space on the left.
+ */
+@media (max-width: 1180px) {
+    .ms-home .ms-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        min-inline-size: 0;
+    }
+
+    .ms-home .ms-hero-copy,
+    .ms-home .ms-studio-wrap {
+        inline-size: 100%;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    html,
+    body {
+        max-inline-size: 100%;
+        overflow-x: clip;
+    }
+
+    .studio-main,
+    .ms-home {
+        box-sizing: border-box;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        inline-size: 100%;
+        overflow-x: clip;
+    }
+
+    .ms-home .ms-hero {
+        display: block;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        inline-size: 100%;
+        overflow-x: clip;
+    }
+
+    .ms-home .ms-shell {
+        box-sizing: border-box;
+        inline-size: calc(100% - 24px);
+        max-inline-size: 100%;
+        min-inline-size: 0;
+        margin-inline: auto;
+    }
+
+    .ms-home .ms-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(28px, 8vw, 48px);
+        inline-size: 100%;
+        min-inline-size: 0;
+    }
+
+    .ms-home :is(
+        .ms-hero-copy,
+        .ms-studio-wrap,
+        .ms-studio-card,
+        .ms-studio-window,
+        .ms-window-body,
+        .ms-dropzone,
+        .ms-hero-actions,
+        .ms-preview-actions
+    ) {
+        box-sizing: border-box;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+    }
+
+    .ms-home :is(.ms-studio-wrap, .ms-studio-card, .ms-studio-window, .ms-window-body) {
+        inline-size: 100%;
+    }
+
+    .ms-home .ms-hero-title,
+    .ms-home .ms-hero-lead,
+    .ms-home .ms-window-secure {
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .ms-home .ms-hero-title {
+        font-size: clamp(36px, 9vw, 58px);
+        line-height: 1.12;
+    }
+
+    html[dir="rtl"] .ms-home .ms-hero-copy {
+        direction: rtl;
+        text-align: right;
+    }
+
+    html[dir="rtl"] .ms-home .ms-hero-title {
+        letter-spacing: normal;
+    }
+
+    .ms-home .ms-studio-glow {
+        max-inline-size: 100%;
+        pointer-events: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .ms-home .ms-hero {
+        padding-block: 44px 60px;
+    }
+
+    .ms-home .ms-hero-title {
+        font-size: clamp(34px, 9vw, 46px);
+    }
+
+    .ms-home .ms-windowbar {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 8px;
+        padding-inline: 10px;
+    }
+
+    .ms-home .ms-dropzone {
+        padding-inline: 10px;
+        min-height: 270px;
+    }
+}
+
+
+/* Homepage commerce-inspired presentation. Other pages retain their existing styling. */
+#msHome {
+    --workspace-surface: #fff;
+    --workspace-canvas: #f1f2f4;
+    --workspace-ink: #202523;
+    --workspace-muted: #616963;
+    --workspace-line: #dce1dd;
+    --workspace-green: #087f5b;
+}
+body:has(#msHome) .studio-header.studio-header-expert { background: #202724; border-bottom: 1px solid #38433d; box-shadow: 0 2px 8px #00000014; backdrop-filter: none; }
+body:has(#msHome) .studio-header-expert .expert-nav { min-height: 68px; }
+body:has(#msHome) .studio-header-expert .expert-brand-mark { background: #c6f6cf; color: #174b35; border: 0; border-radius: 10px; box-shadow: none; }
+body:has(#msHome) .studio-header-expert .expert-brand-copy strong { font-size: 18px; letter-spacing: -.5px; }
+body:has(#msHome) .studio-header-expert .expert-brand-copy small { color: #aebeb3; }
+body:has(#msHome) .studio-header-expert .expert-command-trigger { background: #303b34; border: 1px solid #4c5a50; border-radius: 8px; box-shadow: none; }
+body:has(#msHome) .studio-header-expert .expert-nav-link { border-radius: 8px; color: #c8d4cc; font-size: 13px; }
+body:has(#msHome) .studio-header-expert .expert-nav-link.active { color: #fff; background: #3b4c41; box-shadow: inset 3px 0 #b4efbf; }
+body:has(#msHome) .studio-header-expert .expert-auth-link-primary,
+body:has(#msHome) .studio-header-expert .expert-new-project { background: #cef5d6; color: #1b4931; border-color: #cef5d6; box-shadow: none; border-radius: 8px; }
+#msHome { background: var(--workspace-canvas); color: var(--workspace-ink); color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+#msHome .ms-shell { max-width: 1240px; }
+#msHome {
+    --ms-bg: #f1f2f4; --ms-bg-2: #e9eeeb; --ms-panel: #fff; --ms-panel-2: #f6f8f6; --ms-panel-3: #e9efeb;
+    --ms-text: #202523; --ms-text-2: #4d5c52; --ms-muted: #617267; --ms-muted-2: #68776d;
+    --ms-line: #dce1dd; --ms-line-2: #bbc9c0; --ms-accent: #087f5b; --ms-accent-2: #176849; --ms-accent-3: #24644b;
+}
+#msHome .ms-hero { padding-block: 64px 48px; min-height: auto; background: #eef3ef; }
+#msHome .ms-hero-grid { gap: 48px; }
+#msHome .ms-hero-title { font-size: clamp(36px, 4.2vw, 62px); line-height: 1.08; letter-spacing: -.045em; }
+#msHome .ms-hero-title .muted { color: #65776b; }
+#msHome .ms-hero-title .gradient { background: none; -webkit-text-fill-color: #087f5b; color: #087f5b; }
+#msHome .ms-kicker { color: #087f5b; font-size: 11px; letter-spacing: .1em; }
+#msHome .ms-hero-lead { color: #53685b; font-size: 15px; line-height: 1.75; }
+#msHome :is(.ms-studio-card, .ms-studio-window, .ms-library-window, .ms-bento-card, .ms-editor-shell) { background: #fff; border: 1px solid #d5dfd8; border-radius: 14px; box-shadow: 0 8px 30px #263c2e0a; }
+#msHome .ms-windowbar { background: #f7faf8; border-color: #e1e8e3; }
+#msHome .ms-window-body { background: #fff; }
+#msHome .ms-dropzone { background: #f2f8f4; border: 1px dashed #91b69f; border-radius: 10px; }
+#msHome .ms-dropzone::before, #msHome .ms-dropzone::after { display: none; }
+#msHome :is(.ms-upload-icon, .ms-format, .ms-signal-icon, .ms-flow-number) { background: #e6f2e9; color: #176849; border-color: #cde1d3; box-shadow: none; }
+#msHome :is(.ms-button--primary, .ms-upload-choose, .ms-preview-submit, .ms-create-version) { color: #fff8ef; background: #70543d; border: 1px solid #70543d; box-shadow: none; border-radius: 2px; }
+#msHome .ms-button--ghost { background: #70543d; color: #fff8ef; border-color: #70543d; border-radius: 2px; }
+#msHome .ms-section { padding-block: 64px; }
+#msHome .ms-section--soft { background: #e9eeeb; }
+#msHome .ms-final-panel { background: #173f2c; color: #fff; border-radius: 18px; }
+#msHome .ms-final-panel :is(h2, p) { color: #eef8f0; }
+#msHome .ms-editor-shell { overflow: hidden; }
+#msHome :focus-visible { outline: 3px solid #23865a; outline-offset: 3px; }
+@media  (max-width: 900px) {
+#msHome .ms-hero-grid { grid-template-columns: 1fr; gap: 28px; }
+#msHome .ms-hero { padding-block: 36px; }
+}
+@media  (max-width: 600px) {
+#msHome .ms-hero-title { font-size: 36px; }
+#msHome .ms-section { padding-block: 40px; }
+}
+@media  (prefers-reduced-motion: reduce) {
+#msHome *, #msHome *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+#msHome :is(h1, h2, h3, .ms-signal-item strong, .ms-preview-file, .ms-inspector-title, .ms-faq-question) { color: #202523; }
+#msHome :is(.ms-proof-item, .ms-upload-foot, .ms-signal-item p, .ms-window-title, .ms-window-secure, .ms-copy, .ms-field, .ms-faq-answer, .ms-flow-copy p) { color: #596e60; }
+#msHome :is(.ms-editor-sidebar, .ms-editor-inspector, .ms-library-head) { background: #f6f8f6; }
+#msHome :is(.ms-editor-tool.active, .ms-fake-input, .ms-preview-change) { color: #28543b; background: #e7f1ea; border-color: #c6d8cc; }
+#msHome .ms-final-panel :is(h2, p) { color: #eef8f0; }
+
+#msHome .ms-workspace :is(h2, h3, .ms-heading) { color: #f3f8f4; }
+#msHome .ms-workspace .ms-library-window { background: #f8faf8; transform: none; }
+#msHome .ms-library-head { color: #28543b; }
+#msHome :is(.ms-hero-orbit, .ms-studio-glow) { display: none; }
+#msHome .ms-editor-label, #msHome .ms-field label { color: #53685b; }
+#msHome .ms-editor-tool { color: #53685b; }
+#msHome .ms-bento-card h3 { margin-top: 24px; }
+#msHome .ms-studio-card { padding: 0; }
+#msHome .ms-studio-window { border: 0; }
+#msHome .ms-dropzone { min-height: 320px; }
+#msHome .ms-heading { font-size: clamp(30px, 3.4vw, 46px); font-weight: 650; }
+#msHome .ms-signal { background: #e4ece6; border-block: 1px solid #d3dfd6; }
+#msHome .ms-button { border-radius: 8px; min-height: 46px; }
+#msHome .ms-final-copy h2 { color: #eef8f0; }
+@media (min-width: 1060px) {
+    #msHome .ms-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+    #msHome .ms-shell { width: calc(100% - 32px); }
+    #msHome .ms-hero-title { font-size: clamp(32px, 9vw, 44px); }
+    #msHome .ms-window-body { padding: 12px; }
+}
+
+/* MASHAL STUDIO HOMEPAGE — FINAL WARM BROWN OVERRIDE */
+body:has(#msHome){--ms-bg:#a99a88!important;--ms-bg-2:#968675!important;--ms-panel:#e8dfd2!important;--ms-panel-2:#ded2c2!important;--ms-panel-3:#cbbba8!important;--ms-text:#30271f!important;--ms-text-2:#514336!important;--ms-muted:#746454!important;--ms-line:#b7a590!important;--ms-accent:#795b43!important;--ms-accent-2:#654a36!important;--ms-accent-3:#94765c!important;background:#a99a88!important;color:#30271f!important}
+body:has(#msHome) .studio-atmosphere,body:has(#msHome) .studio-main,body:has(#msHome) main{background:#a99a88!important}
+body:has(#msHome) .studio-atmosphere:before{background:linear-gradient(135deg,#b7a995 0%,#a99a88 52%,#8d7b68 100%)!important}
+body:has(#msHome) .studio-atmosphere:after,body:has(#msHome) .studio-orb{display:none!important}
+body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header){background:#796b5c!important;border-color:#c9b9a5!important;box-shadow:none!important}
+body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header) *,body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header) a,body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header) button{--nav-green:#eadfce!important;--nav-accent:#eadfce!important;--nav-accent-2:#d4c1a9!important;color:#f5eee4!important}
+body:has(#msHome) :is(.studio-header,.studio-header-expert) .expert-brand-mark{background:#b9a58e!important;color:#382b20!important;border:1px solid #d8c8b4!important}
+body:has(#msHome) :is(.studio-header,.studio-header-expert) :is(.expert-nav-link.active,.expert-new-project){background:#a88f75!important;border:1px solid #d8c8b4!important;color:#fff8ef!important;box-shadow:none!important}
+body:has(#msHome) .studio-footer{background:#766655!important;color:#f5eee4!important;border-color:#b7a590!important}
+body:has(#msHome) .studio-footer *{color:#f5eee4!important}
+body:has(#msHome) .studio-progress-bar{background:#d5c1a7!important}
+#msHome{color:#30271f!important;background:#a99a88!important}
+#msHome :is(.ms-hero,.ms-section,.ms-section--soft,.ms-signal,.ms-workspace,.ms-final){background:#a99a88!important;color:#30271f!important}
+#msHome .ms-hero{background:linear-gradient(135deg,#b7a995,#a99a88 58%,#95836f)!important}
+#msHome :is(.ms-hero-title,.ms-hero-title .muted,.ms-hero-title .gradient,.ms-heading,.ms-section-title,.ms-copy h2,.ms-flow-copy h2){color:#30271f!important;-webkit-text-fill-color:#30271f!important;background:none!important}
+#msHome :is(.ms-kicker,.ms-proof-item,.ms-upload-foot,.ms-signal-item p,.ms-window-title,.ms-window-secure,.ms-copy,.ms-field,.ms-faq-answer,.ms-flow-copy p,.ms-hero-lead){color:#655443!important}
+#msHome :is(.ms-studio-card,.ms-studio-window,.ms-library-window,.ms-bento-card,.ms-editor-shell,.ms-final-panel){background:#e8dfd2!important;color:#30271f!important;border:1px solid #b7a590!important;border-radius:3px!important;box-shadow:0 12px 32px rgba(58,42,27,.10)!important}
+#msHome :is(.ms-windowbar,.ms-editor-sidebar,.ms-editor-inspector,.ms-library-head){background:#ded2c2!important;color:#514336!important;border-color:#b7a590!important}
+#msHome :is(.ms-window-body,.ms-dropzone,.ms-editor-canvas,.ms-preview-area){background:#f0e9df!important;color:#30271f!important;border-color:#b7a590!important}
+#msHome :is(.ms-upload-icon,.ms-format,.ms-signal-icon,.ms-flow-number,.ms-editor-tool.active,.ms-fake-input,.ms-preview-change){background:#d3c2ae!important;color:#654a36!important;border:1px solid #b7a590!important;box-shadow:none!important}
+#msHome :is(.ms-button--primary,.ms-upload-choose,.ms-preview-submit,.ms-create-version){background:#70543d!important;color:#fff8ef!important;border:1px solid #70543d!important;border-radius:2px!important;box-shadow:none!important}
+#msHome .ms-button--ghost{background:transparent!important;color:#4b3828!important;border:1px solid #806b55!important;border-radius:2px!important}
+#msHome :is(.ms-button--primary,.ms-button--ghost,.ms-upload-choose,.ms-preview-submit,.ms-create-version):is(:hover,:active,:focus){background:#70543d!important;color:#fff8ef!important;border-color:#70543d!important}
+#msHome :is(.ms-faq-question,.ms-faq-item,.ms-flow-step,.ms-service-card,.ms-signal-item){color:#30271f!important;border-color:#b7a590!important}
+#msHome .ms-final-panel{background:#766655!important;color:#fff8ef!important}
+#msHome .ms-final-panel :is(h2,p){color:#fff8ef!important;-webkit-text-fill-color:#fff8ef!important}
+#msHome :is(input,select,textarea,.ms-fake-input){background:#f0e9df!important;color:#30271f!important;border-color:#b7a590!important}
+#msHome :is(a,button):focus-visible{outline:2px solid #70543d!important}
+#msHome :is(.ms-alert,.ms-format,.ms-status,.ms-badge){background:#d3c2ae!important;color:#4f3928!important;border-color:#b7a590!important}
+@media(max-width:800px){body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header){background:#796b5c!important}#msHome .ms-hero{background:linear-gradient(145deg,#b7a995,#a99a88)!important}}
+
+
+/* FINAL HOMEPAGE UPLOAD PANEL — enforce the complete warm-brown palette.
+   Kept last in the stylesheet so mobile rules cannot restore the old green panel. */
+body:has(#msHome) #msHome .ms-studio-card,
+body:has(#msHome) #msHome .ms-studio-window {
+    background: #241a13 !important;
+    color: #f2e9dc !important;
+    border: 1px solid #76583d !important;
+    border-radius: 3px !important;
+    box-shadow: 0 16px 42px rgba(48,31,18,.22) !important;
+}
+body:has(#msHome) #msHome .ms-windowbar {
+    background: #38291e !important;
+    color: #f4eadc !important;
+    border-color: #76583d !important;
+}
+body:has(#msHome) #msHome .ms-window-title,
+body:has(#msHome) #msHome .ms-window-secure {
+    color: #ead9c4 !important;
+}
+body:has(#msHome) #msHome .ms-window-body {
+    background: #241a13 !important;
+}
+body:has(#msHome) #msHome .ms-dropzone {
+    background: radial-gradient(ellipse at 50% 43%, rgba(177,138,96,.17), transparent 62%), #211710 !important;
+    color: #f2e9dc !important;
+    border: 1px dashed #b99a78 !important;
+    border-radius: 0 !important;
+}
+body:has(#msHome) #msHome .ms-dropzone::before {
+    border-color: rgba(211,181,143,.16) !important;
+}
+body:has(#msHome) #msHome .ms-dropzone::after {
+    color: #c6a987 !important;
+}
+body:has(#msHome) #msHome .ms-upload-empty h2 {
+    color: #f2e9dc !important;
+    -webkit-text-fill-color: #f2e9dc !important;
+}
+body:has(#msHome) #msHome .ms-upload-empty p {
+    color: #c5b29d !important;
+}
+body:has(#msHome) #msHome .ms-upload-icon {
+    background: #493626 !important;
+    color: #ead9c4 !important;
+    border: 1px solid #927253 !important;
+    box-shadow: none !important;
+}
+body:has(#msHome) #msHome .ms-upload-choose,
+body:has(#msHome) #msHome .ms-upload-choose:hover,
+body:has(#msHome) #msHome .ms-upload-choose:active,
+body:has(#msHome) #msHome .ms-upload-choose:focus {
+    background: #70513a !important;
+    color: #fff8ef !important;
+    border: 1px solid #a17d5a !important;
+    box-shadow: 5px 5px 0 #493626 !important;
+}
+body:has(#msHome) #msHome .ms-format {
+    background: #493626 !important;
+    color: #ead9c4 !important;
+    border: 1px solid #806044 !important;
+}
+body:has(#msHome) #msHome .ms-upload-foot {
+    color: #ead9c4 !important;
+}

@@ -1,0 +1,5 @@
+[phases.setup]
+nixPkgs = ["...", "chromium", "ffmpeg", "git"]
+
+# Python dependencies are installed once by railpack.json into
+# /app/.tiktok-python. Do not create a second, conflicting virtualenv here.

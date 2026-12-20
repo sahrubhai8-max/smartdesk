@@ -392,15 +392,26 @@ def main():
         return 1
     except Exception as exc:
         if action == "info":
-            safe_message = str(exc)
-            if not (
-                safe_message.startswith("YouTube vereist aanmelding")
-                or safe_message.startswith("YouTube weigert toegang")
-            ):
+            raw_message = str(exc).strip()
+            lowered = raw_message.lower()
+            if "sign in to confirm" in lowered or "not a bot" in lowered or "login_required" in lowered:
                 safe_message = (
-                    "Deze YouTube-video is privé, beperkt, niet beschikbaar of kon niet worden "
-                    "geanalyseerd. Alleen openbaar toegankelijke video's worden ondersteund."
+                    "YouTube vereist aanmelding of blokkeert automatische toegang. "
+                    "Gebruik YouTube Studio of Google Takeout voor je eigen video's."
                 )
+            elif "403" in lowered or "forbidden" in lowered:
+                safe_message = (
+                    "YouTube weigert toegang vanaf deze server (HTTP 403). "
+                    "Probeer een andere openbaar toegankelijke video; privé- of beperkte video's worden niet ondersteund."
+                )
+            elif "private video" in lowered or "video is private" in lowered:
+                safe_message = "Deze video is privé. Alleen openbaar toegankelijke video's worden ondersteund."
+            elif "unavailable" in lowered or "not available" in lowered or "has been removed" in lowered:
+                safe_message = "Deze video is verwijderd of niet beschikbaar voor deze server."
+            else:
+                # Do not mislabel infrastructure, PO-token, dependency or parser
+                # failures as a private video. Keep the user-facing reason useful.
+                safe_message = "YouTube-analyse mislukt: " + (raw_message or "onbekende fout")
             emit({"success": False, "message": safe_message[:300]})
         else:
             try:

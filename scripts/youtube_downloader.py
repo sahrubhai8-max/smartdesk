@@ -542,8 +542,7 @@ def main():
         return 1
 
 
-if __name__ == "__main__":
-    sys.exit(main())def pot_extractor_args(clients=None, use_provider=True):
+def pot_extractor_args(clients=None, use_provider=True):
     """Use the local bgutil HTTP service and an explicitly selected public player."""
     args = {}
     if clients:
@@ -551,6 +550,65 @@ if __name__ == "__main__":
     if use_provider:
         args["youtubepot-bgutilhttp"] = {"base_url": "http://127.0.0.1:4416"}
     return args
+
+
+def video_heights(info):
+    heights = set()
+    has_audio = False
+    for fmt in info.get("formats") or []:
+        if not isinstance(fmt, dict):
+            continue
+        if fmt.get("acodec") not in (None, "none"):
+            has_audio = True
+        if fmt.get("vcodec") not in (None, "none"):
+            try:
+                height = int(fmt.get("height") or 0)
+                if height > 0:
+                    heights.add(height)
+            except (TypeError, ValueError):
+                pass
+    if not has_audio and info.get("acodec") not in (None, "none"):
+        has_audio = True
+    return sorted(heights, reverse=True), has_audio
+
+
+def estimate_quality_sizes(info):
+    sizes = {}
+    formats = [f for f in (info.get("formats") or []) if isinstance(f, dict)]
+    audio_sizes = [
+        int(f.get("filesize") or f.get("filesize_approx") or 0)
+        for f in formats
+        if f.get("vcodec") in (None, "none") and f.get("acodec") not in (None, "none")
+    ]
+    audio_size = max(audio_sizes, default=0)
+    heights = {
+        int(f.get("height") or 0)
+        for f in formats
+        if f.get("vcodec") not in (None, "none")
+    }
+    for height in heights:
+        candidates = [
+            f for f in formats
+            if int(f.get("height") or 0) == height and f.get("vcodec") not in (None, "none")
+        ]
+        if not candidates:
+            continue
+        chosen = max(
+            candidates,
+            key=lambda f: int(f.get("filesize") or f.get("filesize_approx") or 0),
+        )
+        size = int(chosen.get("filesize") or chosen.get("filesize_approx") or 0)
+        approximate = chosen.get("filesize") is None
+        if chosen.get("acodec") in (None, "none") and audio_size:
+            size += audio_size
+            approximate = True
+        if size > 0:
+            sizes[str(height)] = {"bytes": size, "approx": approximate}
+    return sizes
+
+
+if __name__ == "__main__":
+    sys.exit(main())
 
 
 

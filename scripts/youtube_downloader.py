@@ -328,11 +328,10 @@ def download(url, mode, quality, directory):
                     "preferredquality": "192",
                 }]
             else:
-                common["merge_output_format"] = "mp4"
-                common["postprocessors"] = [{
-                    "key": "FFmpegVideoRemuxer",
-                    "preferedformat": "mp4",
-                }]
+                # Keep the downloaded streams in a permissive intermediate
+                # container. Re-muxing to MP4 here can fail for VP9/AV1/Opus
+                # combinations before the final H.264/AAC conversion runs.
+                common["merge_output_format"] = "mkv"
             # Keep one automatic best-quality selector for every public
             # player client; do not reintroduce a user-selected height limit.
             try:
@@ -414,8 +413,24 @@ def download(url, mode, quality, directory):
             raise RuntimeError("YouTube heeft geen videobestand geleverd; er is niets om naar MP4 om te zetten.")
         source = max(sources, key=lambda p: p.stat().st_size)
         target = directory / "download.mp4"
+        probe = shutil.which("ffprobe")
+        if not probe:
+            raise RuntimeError("FFprobe ontbreekt; de bronvideo kan niet worden gecontroleerd.")
+        inspected = subprocess.run(
+            [probe, "-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height",
+             "-of", "json", str(source)],
+            capture_output=True, text=True, timeout=30,
+        )
+        if inspected.returncode != 0:
+            raise RuntimeError("De gedownloade bronvideo is ongeldig: " + (inspected.stderr or inspected.stdout)[-300:])
+        try:
+            source_streams = json.loads(inspected.stdout).get("streams", [])
+        except (ValueError, TypeError):
+            source_streams = []
+        if not any(stream.get("codec_type") == "video" for stream in source_streams):
+            raise RuntimeError("De gedownloade YouTube-stream bevat geen videobeelden; probeer een andere beschikbare stream.")
         result = subprocess.run([
-            ffmpeg, "-y", "-i", str(source),
+            ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(source),
             "-map", "0:v:0", "-map", "0:a:0?",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",

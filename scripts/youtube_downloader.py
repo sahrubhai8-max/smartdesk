@@ -108,7 +108,7 @@ def pot_extractor_args():
     return {
         # Try supported clients in sequence; some regions/videos reject mweb
         # before the PO-token flow starts, while tv or web_safari may work.
-        "youtube": {"player_client": ["mweb", "tv", "web_safari"]},
+        "youtube": {"player_client": ["mweb"]},
         "youtubepot-bgutilscript": {"server_home": [str(server_home)]},
     }
 

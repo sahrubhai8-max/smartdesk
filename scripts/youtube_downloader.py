@@ -269,15 +269,22 @@ def download(url, mode, quality, directory):
     if mode == "mp3" and not shutil.which("ffmpeg"):
         raise RuntimeError("MP3-conversie vereist FFmpeg, dat niet beschikbaar is.")
 
-    # YouTube can reject one player client's signed media URLs with HTTP 403.
-    # Re-extract formats with alternate public clients and fall back to the
-    # best stream at or below the selected resolution.
+    # YouTube can expose different format lists per public player client.
+    # Respect the resolution selected from the complete list returned by info().
     if mode == "mp3":
         formats = ["bestaudio/best"]
     else:
-        # Use the best complete video+audio combination YouTube makes
-        # available. No manual resolution ceiling or quality selection.
-        formats = ["bestvideo*+bestaudio/best"]
+        requested_height = int(quality or 0)
+        if requested_height > 0:
+            # Prefer the highest video stream at or below the requested height,
+            # with best audio merged separately. The fallback handles sources
+            # that provide only a combined A/V format at that resolution.
+            formats = [
+                f"bestvideo*[height<={requested_height}]+bestaudio/best[height<={requested_height}]",
+            ]
+        else:
+            # No explicit selection: use the best available source quality.
+            formats = ["bestvideo*+bestaudio/best"]
 
     # Activate the bgutil PO-token generation script. The Python plugin is
     # installed in the same virtualenv as yt-dlp by requirements-tiktok.txt.
@@ -578,6 +585,14 @@ def pot_extractor_args(clients=None, use_provider=True):
 def video_heights(info):
     heights = set()
     has_audio = False
+    # Some extractors expose the chosen/default video dimensions at top level
+    # even when the per-format list is incomplete.
+    try:
+        top_height = int(info.get("height") or 0)
+        if top_height > 0:
+            heights.add(top_height)
+    except (TypeError, ValueError):
+        pass
     for fmt in info.get("formats") or []:
         if not isinstance(fmt, dict):
             continue

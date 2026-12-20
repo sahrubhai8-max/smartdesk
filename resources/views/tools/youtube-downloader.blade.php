@@ -282,7 +282,16 @@
    token=data.token;qualities=data.qualities||[];hasAudio=!!data.has_audio;currentDuration=Number(data.duration||0);currentViews=data.view_count;currentLikes=data.like_count;currentComments=data.comment_count;currentSizes=data.quality_sizes||{};
    document.getElementById('ytd-preview-image').src=data.thumbnail||'';document.getElementById('ytd-video-title').textContent=data.title||'YouTube-video';
    mode='video';render();entryStage.style.display='none';form.style.display='none';document.querySelector('.ytd-hint').style.display='none';result.classList.add('show');status.textContent=qualities.length+' beschikbare videokwaliteiten gevonden'+(hasAudio?' · audio beschikbaar':'');result.scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(e){status.textContent='';showError(e.message||'Er ging iets mis.');}
+  }catch(e){
+   status.textContent='';
+   const message=e&&e.message?e.message:'Er ging iets mis.';
+   const blocked=/sign in to confirm|not a bot|aanmelding|automatische toegang|http 403|weigert toegang/i.test(message);
+   if(blocked){
+    showError('YouTube blokkeert automatische toegang vanaf deze server. Gebruik hieronder “Download je eigen videobestand”: upload je eigen video uit YouTube Studio of Google Takeout. SmartDesk kan die daarna naar MP4 of MP3 converteren.');
+    const localImport=document.querySelector('[aria-label="Eigen videobestand converteren"]');
+    if(localImport){localImport.scrollIntoView({behavior:'smooth',block:'center'});fileInput.focus({preventScroll:true});}
+   }else{showError(message);}
+  }
   finally{submit.disabled=false;submit.textContent='Download';}
  });
 })();

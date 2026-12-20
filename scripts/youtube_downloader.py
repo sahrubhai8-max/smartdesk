@@ -269,16 +269,9 @@ def download(url, mode, quality, directory):
     if mode == "mp3":
         formats = ["bestaudio/best"]
     else:
-        height = int(quality)
-        # Audio-only formats have no height field. Never apply a height
-        # filter to bestaudio; doing so can hide valid video/audio pairs.
-        # Never fall back to a stream above the resolution the user selected.
-        # The first selector prefers an exact-height video; the second accepts
-        # the best available stream below that ceiling if a player exposes less.
-        formats = [
-            f"bv*[height={height}]+ba/b[height={height}]",
-            f"bv*[height<={height}]+ba/b[height<={height}]",
-        ]
+        # Use the best complete video+audio combination YouTube makes
+        # available. No manual resolution ceiling or quality selection.
+        formats = ["bestvideo*+bestaudio/best"]
 
     # Activate the bgutil PO-token generation script. The Python plugin is
     # installed in the same virtualenv as yt-dlp by requirements-tiktok.txt.
@@ -334,16 +327,8 @@ def download(url, mode, quality, directory):
                     "key": "FFmpegVideoRemuxer",
                     "preferedformat": "mp4",
                 }]
-            if clients:
-                if "web_safari" in clients and mode == "mp4":
-                    # Prefer Safari HLS playlists first: current YouTube PO-token
-                    # guidance notes these HLS GVS streams may be available without
-                    # a GVS token, unlike many direct DASH media URLs.
-                    hls_formats = [
-                        f"bv*[protocol^=m3u8][height={int(quality)}]+ba/b[protocol^=m3u8][height={int(quality)}]",
-                        f"bv*[protocol^=m3u8][height<={int(quality)}]+ba/b[protocol^=m3u8][height<={int(quality)}]",
-                    ]
-                    common["format"] = "/".join(hls_formats + [format_selector])
+            # Keep one automatic best-quality selector for every public
+            # player client; do not reintroduce a user-selected height limit.
             try:
                 with yt_dlp.YoutubeDL(common) as ydl:
                     ydl.download([url])
@@ -462,8 +447,8 @@ def download(url, mode, quality, directory):
             actual_height = int(checked.stdout.strip().splitlines()[0])
         except (ValueError, IndexError):
             raise RuntimeError("Het gemaakte MP4-bestand bevat geen geldige videostream.")
-        if actual_height < 1 or actual_height > int(quality):
-            raise RuntimeError("De server heeft een andere resolutie geleverd dan gevraagd; het bestand wordt niet aangeboden.")
+        if actual_height < 1:
+            raise RuntimeError("De server heeft geen geldige videostream geleverd.")
     target = directory / ("download." + extension)
     if source != target:
         os.replace(source, target)

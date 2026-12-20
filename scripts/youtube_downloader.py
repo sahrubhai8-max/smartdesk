@@ -92,7 +92,7 @@ def extract_info(url):
         raise
 
 def pot_extractor_args():
-    """Configure bgutil's script provider and the mweb client for GVS PO tokens."""
+    """Configure bgutil PO tokens and supported YouTube player clients."""
     server_home = Path(os.getenv(
         "BGUTIL_POT_SERVER_HOME",
         "/app/bgutil-ytdlp-pot-provider/server",
@@ -106,7 +106,9 @@ def pot_extractor_args():
     # yt-dlp expects extractor_args grouped by extractor/provider. The
     # provider's documented script-mode argument is server_home (not script_path).
     return {
-        "youtube": {"player_client": ["mweb"]},
+        # Try supported clients in sequence; some regions/videos reject mweb
+        # before the PO-token flow starts, while tv or web_safari may work.
+        "youtube": {"player_client": ["mweb", "tv", "web_safari"]},
         "youtubepot-bgutilscript": {"server_home": [str(server_home)]},
     }
 

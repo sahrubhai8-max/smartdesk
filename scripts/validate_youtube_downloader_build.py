@@ -12,12 +12,12 @@ env["PYTHONPATH"] = "/app/.tiktok-python"
 subprocess.run(
     [sys.executable, "-c",
      "import sys; sys.path.insert(0, '/app/scripts'); "
-     "from youtube_downloader import pot_extractor_args; "
-     "a=pot_extractor_args(); "
-     "assert a['youtube']['player_client'] == ['web_safari', 'tv', 'mweb']; "
-     "assert a['youtubepot-bgutilscript']['server_home'] == "
-     "['/app/bgutil-ytdlp-pot-provider/server']; "
-     "print('bgutil provider wired into yt-dlp options')"],
+     "from youtube_downloader import pot_extractor_args, ensure_pot_provider; "
+     "a=pot_extractor_args(['mweb', 'tv', 'web_safari']); "
+     "assert a['youtube']['player_client'] == ['mweb', 'tv', 'web_safari']; "
+     "assert a['youtubepot-bgutilhttp']['base_url'] == 'http://127.0.0.1:4416'; "
+     "assert callable(ensure_pot_provider); "
+     "print('bgutil HTTP provider and YouTube client fallback wired')"],
     check=True,
     env=env,
 )

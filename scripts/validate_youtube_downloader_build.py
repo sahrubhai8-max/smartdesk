@@ -14,7 +14,7 @@ subprocess.run(
      "import sys; sys.path.insert(0, '/app/scripts'); "
      "from youtube_downloader import pot_extractor_args; "
      "a=pot_extractor_args(); "
-     "assert a['youtube']['player_client'] == ['mweb']; "
+     "assert a['youtube']['player_client'] == ['mweb', 'tv', 'web_safari']; "
      "assert a['youtubepot-bgutilscript']['server_home'] == "
      "['/app/bgutil-ytdlp-pot-provider/server']; "
      "print('bgutil provider wired into yt-dlp options')"],

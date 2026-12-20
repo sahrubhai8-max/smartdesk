@@ -88,6 +88,14 @@ def extract_info(url):
         None,
     ]
     last_error = None
+    merged_info = None
+    merged_formats = []
+    seen_formats = set()
+    merged_has_audio = False
+
+    # Do not stop at the first player client that returns *some* formats.
+    # YouTube often gives mweb only a low-resolution stream while another
+    # public client exposes 720p/1080p and adaptive video-only formats.
     for clients in client_sets:
         opts = {
             "quiet": True, "no_warnings": True, "noplaylist": True,
@@ -101,14 +109,32 @@ def extract_info(url):
         try:
             with yt_dlp.YoutubeDL(opts) as ydl:
                 info = ydl.extract_info(url, download=False)
-            if isinstance(info, dict):
-                heights, has_audio = video_heights(info)
-                if heights or has_audio:
-                    return info
-                # Some player clients return metadata but no playable streams.
-                # Treat that as a client-specific failure and try the next client.
-                raise RuntimeError("YouTube returned metadata but no playable media formats for this player client.")
-            raise RuntimeError("YouTube gaf geen videogegevens terug.")
+            if not isinstance(info, dict):
+                raise RuntimeError("YouTube gaf geen videogegevens terug.")
+
+            if merged_info is None:
+                merged_info = dict(info)
+            formats = info.get("formats") or []
+            for fmt in formats:
+                if not isinstance(fmt, dict):
+                    continue
+                identity = (
+                    fmt.get("format_id"), fmt.get("height"), fmt.get("vcodec"),
+                    fmt.get("acodec"), fmt.get("ext"), fmt.get("protocol"),
+                    fmt.get("format_note"),
+                )
+                if identity not in seen_formats:
+                    seen_formats.add(identity)
+                    merged_formats.append(fmt)
+            heights, has_audio = video_heights(info)
+            merged_has_audio = merged_has_audio or has_audio
+            print(
+                "[youtube-analyze] client="
+                + (",".join(clients) if clients else "yt-dlp-auto")
+                + " formats=" + str(len(formats))
+                + " heights=" + ",".join(map(str, heights)),
+                flush=True,
+            )
         except Exception as exc:
             last_error = exc
             message = str(exc).lower()
@@ -130,6 +156,12 @@ def extract_info(url):
                 flush=True,
             )
             time.sleep(0.5)
+
+    if merged_info is not None:
+        merged_info["formats"] = merged_formats
+        heights, has_audio = video_heights(merged_info)
+        if heights or merged_has_audio or has_audio:
+            return merged_info
     raise RuntimeError(str(last_error) if last_error else "YouTube-analyse mislukt.")
 
 def ensure_pot_provider():

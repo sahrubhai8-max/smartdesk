@@ -20,6 +20,21 @@ def emit(data):
     print(json.dumps(data, ensure_ascii=False), flush=True)
 
 
+def apply_youtube_cookies(opts):
+    """Optionally use the operator's own exported YouTube session cookies.
+
+    Mount the cookie file privately on Railway and set YOUTUBE_COOKIES_FILE
+    to its absolute path. Cookie contents are never logged or returned.
+    """
+    raw_path = os.environ.get("YOUTUBE_COOKIES_FILE", "").strip()
+    if not raw_path:
+        return
+    cookie_path = Path(raw_path).expanduser()
+    if not cookie_path.is_file():
+        raise RuntimeError("YOUTUBE_COOKIES_FILE is set, but the private cookie file is missing.")
+    opts["cookiefile"] = str(cookie_path)
+
+
 def normalize_url(value):
     """Accept standard YouTube share URLs and strip tracking parameters."""
     try:
@@ -81,6 +96,7 @@ def extract_info(url):
             "js_runtimes": {provider_runtime: {}},
             "remote_components": ["ejs:github"],
         }
+        apply_youtube_cookies(opts)
         opts["extractor_args"] = pot_extractor_args(clients, provider_home is not None)
         try:
             with yt_dlp.YoutubeDL(opts) as ydl:
@@ -304,6 +320,7 @@ def download(url, mode, quality, directory):
                 "verbose": True, "logger": PotDebugLogger(),
                 "format": format_selector,
             }
+            apply_youtube_cookies(common)
             common["extractor_args"] = pot_extractor_args(clients, provider_home is not None)
             if mode == "mp3":
                 common["postprocessors"] = [{

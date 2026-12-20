@@ -106,9 +106,10 @@ def pot_extractor_args():
     # yt-dlp expects extractor_args grouped by extractor/provider. The
     # provider's documented script-mode argument is server_home (not script_path).
     return {
-        # Try supported clients in sequence; some regions/videos reject mweb
-        # before the PO-token flow starts, while tv or web_safari may work.
-        "youtube": {"player_client": ["mweb"]},
+        # Offer multiple documented public player clients. YouTube can reject one
+        # client while another remains available; this does not bypass login,
+        # private-video, or account restrictions.
+        "youtube": {"player_client": ["web_safari", "tv", "mweb"]},
         "youtubepot-bgutilscript": {"server_home": [str(server_home)]},
     }
 

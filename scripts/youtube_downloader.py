@@ -102,7 +102,12 @@ def extract_info(url):
             with yt_dlp.YoutubeDL(opts) as ydl:
                 info = ydl.extract_info(url, download=False)
             if isinstance(info, dict):
-                return info
+                heights, has_audio = video_heights(info)
+                if heights or has_audio:
+                    return info
+                # Some player clients return metadata but no playable streams.
+                # Treat that as a client-specific failure and try the next client.
+                raise RuntimeError("YouTube returned metadata but no playable media formats for this player client.")
             raise RuntimeError("YouTube gaf geen videogegevens terug.")
         except Exception as exc:
             last_error = exc
@@ -114,6 +119,7 @@ def extract_info(url):
                 or "403" in message
                 or "forbidden" in message
                 or "no video formats found" in message
+                or "no playable media formats" in message
             )
             if not retryable:
                 raise

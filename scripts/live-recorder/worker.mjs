@@ -70,6 +70,13 @@ const bambyBabyMonitor = account === 'emyii'
     })
   : null;
 
+// wasianbby: independent public HLS monitor on the existing emyii worker.
+const wasianbbyMonitor = account === 'emyii'
+  ? runHlsMonitor({ s3, bucket, account: 'wasianbby', signal: extraAbort.signal }).catch(() => {
+      console.error('wasianbby continuous monitor unexpectedly stopped');
+    })
+  : null;
+
 // ricasashaa: independently record complete public livestreams on the existing
 // emyii Railway service, without interrupting any of the other account monitors.
 const ricasashaaMonitor = account === 'emyii'
@@ -493,6 +500,7 @@ try {
   extraAbort.abort();
   if (cutefacebigassMonitor) await cutefacebigassMonitor;
   if (bambyBabyMonitor) await bambyBabyMonitor;
+  if (wasianbbyMonitor) await wasianbbyMonitor;
   if (ricasashaaMonitor) await ricasashaaMonitor;
   if (kategoodg1rlMonitor) await kategoodg1rlMonitor;
   if (kyrrax23Monitor) await kyrrax23Monitor;

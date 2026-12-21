@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 
 class LiveRecorderIngestController extends Controller
 {
-    private const ACCOUNTS = ['knock1knock', 'emyii', 'cutefacebigass', 'ricasashaa', 'julesxdann', 'leo_kitty', 'ms_dira'];
+    private const ACCOUNTS = ['knock1knock', 'emyii', 'cutefacebigass', 'cleopatra_sinns', 'ricasashaa', 'julesxdann', 'leo_kitty', 'ms_dira'];
     private const CHUNK_BYTES = 2 * 1024 * 1024;
     private const MAX_PARTS = 15000;
 

@@ -12,7 +12,7 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class LiveRecordingController extends Controller
 {
-    private const ACCOUNTS = ['knock1knock', 'emyii', 'cutefacebigass', 'cleopatra_sinns', 'bamby_baby', 'ricasashaa', 'julesxdann', 'leo_kitty', 'dellris', 'ms_dira'];
+    private const ACCOUNTS = ['knock1knock', 'emyii', 'cutefacebigass', 'cleopatra_sinns', 'bamby_baby', 'wasianbby', 'ricasashaa', 'julesxdann', 'leo_kitty', 'dellris', 'ms_dira'];
 
     private const MONITORED_ACCOUNTS = ['knock1knock', 'emyii', 'cutefacebigass', 'cleopatra_sinns', 'bamby_baby', 'ricasashaa', 'julesxdann', 'leo_kitty', 'ms_dira'];
 

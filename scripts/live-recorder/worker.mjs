@@ -508,6 +508,7 @@ try {
   if (cutefacebigassMonitor) await cutefacebigassMonitor;
   if (bambyBabyMonitor) await bambyBabyMonitor;
   if (wasianbbyMonitor) await wasianbbyMonitor;
+  if (miasideMonitor) await miasideMonitor;
   if (ricasashaaMonitor) await ricasashaaMonitor;
   if (kategoodg1rlMonitor) await kategoodg1rlMonitor;
   if (kyrrax23Monitor) await kyrrax23Monitor;

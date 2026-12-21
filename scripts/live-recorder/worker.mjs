@@ -55,6 +55,14 @@ const cutefacebigassMonitor = account === 'emyii'
     })
   : null;
 
+// cleopatra_sinns: independent public HLS monitor on the existing emyii worker.
+// Recording starts only when Chaturbate exposes a playable public stream.
+const cleopatraSinnsMonitor = account === 'emyii'
+  ? runHlsMonitor({ s3, bucket, account: 'cleopatra_sinns', signal: extraAbort.signal }).catch(() => {
+      console.error('cleopatra_sinns continuous monitor unexpectedly stopped');
+    })
+  : null;
+
 // ricasashaa: independently record complete public livestreams on the existing
 // emyii Railway service, without interrupting any of the other account monitors.
 const ricasashaaMonitor = account === 'emyii'

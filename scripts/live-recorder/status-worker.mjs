@@ -9,7 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 const primary = process.env.LIVE_ACCOUNT;
 const accountSets = {
   knock1knock: ['knock1knock'],
-  emyii: ['emyii', 'cutefacebigass', 'julesxdann', 'leo_kitty', 'ricasashaa', 'ms_dira', 'kategoodg1rl', 'kyrrax23'],
+  emyii: ['emyii', 'cutefacebigass', 'cleopatra_sinns', 'julesxdann', 'leo_kitty', 'ricasashaa', 'ms_dira', 'kategoodg1rl', 'kyrrax23'],
 };
 if (!accountSets[primary]) throw new Error('LIVE_ACCOUNT must be knock1knock or emyii');
 

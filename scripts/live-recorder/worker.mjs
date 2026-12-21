@@ -63,6 +63,13 @@ const cleopatraSinnsMonitor = account === 'emyii'
     })
   : null;
 
+// bamby_baby: independent public HLS monitor on the existing emyii worker.
+const bambyBabyMonitor = account === 'emyii'
+  ? runHlsMonitor({ s3, bucket, account: 'bamby_baby', signal: extraAbort.signal }).catch(() => {
+      console.error('bamby_baby continuous monitor unexpectedly stopped');
+    })
+  : null;
+
 // ricasashaa: independently record complete public livestreams on the existing
 // emyii Railway service, without interrupting any of the other account monitors.
 const ricasashaaMonitor = account === 'emyii'
@@ -485,6 +492,7 @@ try {
   // Finish an in-flight additional-account MP4 before Railway stops the container.
   extraAbort.abort();
   if (cutefacebigassMonitor) await cutefacebigassMonitor;
+  if (bambyBabyMonitor) await bambyBabyMonitor;
   if (ricasashaaMonitor) await ricasashaaMonitor;
   if (kategoodg1rlMonitor) await kategoodg1rlMonitor;
   if (kyrrax23Monitor) await kyrrax23Monitor;

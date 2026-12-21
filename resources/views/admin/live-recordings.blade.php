@@ -72,7 +72,7 @@
 
     <section class="live-automatic" aria-label="Status automatische opname">
         <h2>{{ __("Automatische opname: worker niet bevestigd") }}</h2>
-        <p>SmartDesk kan momenteel niet bevestigen dat een achtergrondworker de accounts <strong>knock1knock, emyii, cutefacebigass, ricasashaa en julesxdann</strong> elke 60 seconden controleert en volledige streams opneemt. De huidige Railway-recorderdeployment start een Laravel-webserver; er is geen werkende opnameworker of automatische MP4-afhandeling aangetoond. Daarom belooft deze pagina niet langer dat livestreams vanzelf worden opgenomen. Je kunt bestaande MP4-bestanden privé uploaden of beheren hieronder.</p>
+        <p>SmartDesk toont de status van de ingestelde Chaturbate-accounts, waaronder <strong>cleopatra_sinns</strong>. Een zichtbare accountkaart bevestigt op zichzelf nog niet dat de opnameworker actief is of dat een MP4 is opgeslagen. De recorderstatus wordt afzonderlijk gecontroleerd; pas een bevestigde opname en opgeslagen MP4 gelden als bewijs van een werkende opname.</p>
         <div class="live-automatic-facts">
             <span>{{ __("Statusweergave ververst: 15 sec.") }}</span>
             <span>{{ __("Opnameworker: niet bevestigd") }}</span>

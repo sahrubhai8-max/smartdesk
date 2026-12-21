@@ -11,7 +11,7 @@ import { Upload } from '@aws-sdk/lib-storage';
 import { findPublicMedia, hlsFfmpegArgs } from './public-hls.mjs';
 import { nextPollDelay } from './schedule.mjs';
 
-const ALLOWED_EXTRA_ACCOUNTS = new Set(['cutefacebigass', 'cleopatra_sinns', 'bamby_baby', 'wasianbby', 'ricasashaa', 'emyii', 'julesxdann', 'knock1knock', 'leo_kitty', 'ms_dira', 'kategoodg1rl', 'kyrrax23']);
+const ALLOWED_EXTRA_ACCOUNTS = new Set(['cutefacebigass', 'cleopatra_sinns', 'bamby_baby', 'wasianbby', 'miaside', 'ricasashaa', 'emyii', 'julesxdann', 'knock1knock', 'leo_kitty', 'ms_dira', 'kategoodg1rl', 'kyrrax23']);
 const POLL_MS = 60_000;
 
 // These messages contain only broad failure categories, never signed HLS URLs,

@@ -49,6 +49,18 @@ class LiveRecorderIngestTest extends TestCase
             ->assertJsonPath('emyii.status', 'recording');
     }
 
+    public function test_wasianbby_and_miaside_can_publish_recorder_status(): void
+    {
+        foreach (['wasianbby', 'miaside'] as $account) {
+            $this->withToken(self::TOKEN)->postJson('/api/internal/live-recordings/'.$account.'/status', [
+                'status' => 'recording',
+                'message' => 'Livestream wordt automatisch opgenomen',
+            ])->assertOk();
+
+            $this->assertTrue(Storage::disk('local')->exists('live-recordings/'.$account.'/status.json'));
+        }
+    }
+
     public function test_recorder_can_upload_a_video_in_ordered_private_chunks(): void
     {
         $base = '/api/internal/live-recordings/knock1knock';
